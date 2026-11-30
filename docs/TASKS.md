@@ -1,6 +1,6 @@
 # Project Roadmap and Tasks
 
-**Status:** Phase 1 documentation baseline merged; Phase 2 dataset verification complete; Phase 3 is next.
+**Status:** Phase 1 and Phase 2 complete; Phase 3 ecosystem research underway. See [Phase 3 research](PHASE_3_ECOSYSTEM_RESEARCH.md).
 
 The detailed scope, deliverables, dependencies, and acceptance gates for every phase are maintained in [DETAILED_PHASES.md](DETAILED_PHASES.md). This file is the concise execution checklist; do not treat a checkbox as complete without evidence.
 
@@ -37,10 +37,12 @@ The detailed scope, deliverables, dependencies, and acceptance gates for every p
 **Phase 2 evidence:** [Cloud verification report](datasets/VERIFICATION_REPORT.md) · [GitHub Actions](https://github.com/adhishmodi/MLForge/actions).
 
 ## Phase 3 — Cloud and AI ecosystem
-- [ ] Verify current Codespaces and Colab quotas, limits, and runtime constraints.
-- [ ] Compare frontend/backend hosting options and persistent API availability.
-- [ ] Compare database and object/artifact storage options, including retention and egress.
-- [ ] Compare optional runtime AI providers and define provider-neutral adapter requirements.
+
+**Status:** In progress — initial provider/quota comparison documented in [PHASE_3_ECOSYSTEM_RESEARCH.md](PHASE_3_ECOSYSTEM_RESEARCH.md); selections and owner approvals remain open.
+- [x] Verify current Codespaces and Colab quotas, limits, and runtime constraints (official sources; see [Phase 3 research](PHASE_3_ECOSYSTEM_RESEARCH.md)).
+- [x] Compare frontend/backend hosting options and persistent API availability (Vercel, Render, Cloudflare Pages candidates; see research).
+- [x] Compare database and object/artifact storage options, including retention and egress (Supabase and R2 candidates; see research).
+- [x] Compare optional runtime AI providers and define provider-neutral adapter direction; runtime AI remains disabled pending approval.
 - [ ] Build dated monthly cost worksheet covering hosting, DB, storage, compute, egress, and model APIs.
 - [ ] Define no-cost fallback paths and disable unmeasurable paid paths.
 - [ ] Define CI checks, branch protections/review expectations, and PR/issue templates.
