@@ -1,7 +1,6 @@
 name: Feature request
 description: Propose a scoped improvement to MLForge.
 title: "feat: "
-labels: ["enhancement"]
 body:
   - type: textarea
     id: problem
