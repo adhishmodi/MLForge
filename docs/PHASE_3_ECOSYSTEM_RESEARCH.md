@@ -1,199 +1,181 @@
-# Phase 3 — Cloud and AI ecosystem research
+# Phase 3 — Cloud and AI ecosystem decision record
 
-**Status:** Research baseline prepared; owner decisions and remaining acceptance evidence are pending  
-**Research date:** 2026-11-30  
-**Budget constraint:** ₹500/month maximum paid spend; target ₹0 until a paid need is approved  
+**Status:** Owner-approved zero-cost-first direction; implementation and account provisioning deferred to Phase 5  
+**Decision date:** 2026-11-30  
+**Budget ceiling:** ₹500/month maximum paid spend; target ₹0 recurring spend  
 **Benchmark:** Fashion-MNIST only
 
-> This is a dated comparison, not authorization to create accounts, provision infrastructure, enable billing, or publish a deployment. Recheck terms before implementation.
+This records the selected direction and operational controls. Free-tier availability and terms can change; recheck provider dashboards and official pricing before provisioning. Approval of this plan is not authorization to enable paid billing or exceed free quotas.
 
-## 1. Executive recommendation (provisional)
+## 1. Approved environment topology
 
-| Concern | Candidate | Role and caveat |
+| Concern | Selected direction | Use and constraints |
 |---|---|---|
-| Source control / CI | GitHub + GitHub Actions | Public-repository standard runners are free; keep artifacts short-lived and exclude dataset/model binaries from Git |
-| Cloud development | GitHub Codespaces | Use 2-core machine; personal Free allowance is 120 compute hours and 15 GB-month storage |
-| Interactive ML | Google Colab Free | On-demand CPU-first notebooks; GPU and uninterrupted sessions are not guaranteed |
-| Frontend | Vercel Hobby | Static React/Vite frontend; confirm personal/non-commercial plan terms |
-| Backend preview | Render Free | FastAPI preview only; sleeps after 15 minutes idle and has ephemeral filesystem |
-| Metadata DB | Supabase Free | PostgreSQL; 500 MB quota and inactivity pause after low activity |
-| Artifact storage | Cloudflare R2 Standard | Candidate for model/report/plot objects; 10 GB-month free storage and no internet egress charge |
-| Runtime AI | No provider initially | Keep provider-neutral adapter; enable only after Phase 6 evaluation and explicit approval |
+| Source of truth | GitHub | Issues, branches, PRs, docs, code, evidence |
+| Cloud development | GitHub Codespaces Free allowance | Browser-based editing/tests; 2-core machine, stop when idle |
+| CI / cloud smoke tests | GitHub Actions standard hosted runners | PR checks and deterministic smoke tests; public-repository standard runner use is free |
+| Interactive ML execution | Google Colab Free | Optional, on-demand CPU-first training; GPU availability not guaranteed; not persistent |
+| Frontend | Vercel Hobby | Static frontend for personal, non-commercial portfolio use only; reassess if use becomes commercial |
+| API preview | Render Free Web Service | Temporary FastAPI preview; sleeps after 15 minutes idle, cold starts, ephemeral filesystem |
+| Metadata database | Supabase Free PostgreSQL | Development/demo metadata; 500 MB DB, 5 GB egress, pauses after 7 days low activity; no automatic backups |
+| Artifact storage | Cloudflare R2 Standard | Private artifacts within 10 GB-month, 1M Class A and 10M Class B monthly free allowances |
+| Runtime AI | No provider initially | Provider-neutral adapter only; evaluate in Phase 6 if a real agent task needs it |
+| Dataset | Fashion-MNIST pinned upstream source | Download at runtime; no dataset archives in Git or manual Drive upload |
 
-This topology is provisional. Free preview services can sleep or pause, so it is suitable for development/demo use, not an always-on production SLA.
+**Topology:** GitHub is the source of truth and Actions CI. Codespaces is the cloud IDE. Vercel static frontend → Render preview API → Supabase metadata. API/worker stores durable artifacts in private R2. Colab is manually launched, restartable ML execution. Runtime AI remains disabled.
 
-## 2. Cloud development and collaboration
+This is a portfolio/development topology, not an always-on production SLA.
 
-### GitHub Codespaces
-- GitHub Free personal accounts include 120 compute hours and 15 GB-month storage per month.
-- Compute is measured in core-hours: a 2-core machine consumes 2 core-hours per active hour. If used alone, the included compute allowance equates to about 60 active hours on a 2-core machine.
-- Default idle timeout is 30 minutes; reduce it and stop/delete Codespaces after use.
-- If included usage is exhausted and no payment method is configured, billable use is blocked.
-- Recommendation: Codespaces for editing, tests, API/frontend work, and smoke tests; not long model training.
+## 2. Dated quota and pricing evidence
+
+Checked 2026-11-30 against official provider documentation:
+
+| Provider | Relevant allowance / behavior | Decision impact |
+|---|---|---|
+| GitHub Codespaces | Personal Free: 120 core-hours and 15 GB-month storage; use is restricted after allowance if no paid spending is enabled | A 2-core machine uses 2 core-hours/hour; up to 60 active hours if compute is the limiting quota |
+| GitHub Actions | Standard hosted runners free for public repositories; private usage/storage depends on plan | Keep repo public and artifacts short-lived |
+| Google Colab Free | Dynamic resource limits; sessions can run up to 12 hours depending on availability and usage; GPU not guaranteed | CPU path required; checkpoint and restart |
+| Vercel Hobby | $0; personal, non-commercial use; usage caps apply | Use only while project remains personal/non-commercial |
+| Render Free | Sleeps after 15 minutes idle; wake-up about one minute; ephemeral filesystem; free Postgres expires after 30 days | API preview only; never use free Render Postgres for durable data |
+| Supabase Free | $0; 500 MB DB, 5 GB egress, 1 GB file storage, 2 active projects; pause after 1 week inactivity | Metadata only; export regularly; resume when paused |
+| Cloudflare R2 Standard | 10 GB-month, 1M Class A and 10M Class B free monthly operations; $0.015/GB-month beyond included storage; internet egress free | Monitor usage; disable paid overages |
 
 Official sources:
-- https://docs.github.com/en/billing/concepts/product-billing/github-codespaces
-- https://docs.github.com/en/codespaces/troubleshooting/troubleshooting-included-usage
+- GitHub Codespaces allowance: https://docs.github.com/en/billing/reference/product-usage-included
+- GitHub Actions billing: https://docs.github.com/en/actions/concepts/billing-and-usage
+- Colab FAQ: https://research.google.com/colaboratory/faq.html
+- Vercel Hobby and pricing: https://vercel.com/docs/plans/hobby ; https://vercel.com/pricing
+- Render Free: https://render.com/docs/free
+- Supabase pricing, pausing, backups: https://supabase.com/pricing ; https://supabase.com/docs/guides/platform/free-project-pausing ; https://supabase.com/docs/guides/platform/backups
+- R2 pricing: https://developers.cloudflare.com/r2/pricing/
 
-### Google Colab
-- Colab Free provides hosted notebooks and free compute resources.
-- Resource availability, GPU type, VM lifetime, idle timeout, and usage limits fluctuate; no GPU or uninterrupted session is guaranteed.
-- Colab is interactive/ephemeral, not a persistent API host, scheduler, or durable queue.
-- Recommendation: optional interactive training and experiments only. CPU remains mandatory; persist metadata/artifacts outside the runtime and make retries safe.
+## 3. Monthly cost worksheet
 
-Official sources:
-- https://research.google.com/colaboratory/faq.html
-- https://research.google.com/colaboratory/intl/en-GB/faq.html
+Expected first-iteration spend is ₹0/month if usage stays inside free allowances and no paid features are activated.
 
-## 3. Hosting comparison
-
-| Option | Suitable role | Free-tier behavior / risk | Assessment |
-|---|---|---|---|
-| Vercel Hobby | Static React/Vite frontend | $0 plan with usage limits; intended for personal projects; confirm use terms | Preferred frontend candidate |
-| Render Free | FastAPI preview | Sleeps after 15 minutes idle; wake-up may take about a minute; filesystem is ephemeral | Temporary preview only |
-| Cloudflare Pages | Static frontend alternative | Verify current build/function limits and integration before choosing | Backup candidate |
-| Paid always-on hosts | Persistent API | Requires paid usage and may exceed budget | Defer |
-
-Sources:
-- https://vercel.com/pricing
-- https://vercel.com/docs/plans/hobby
-- https://vercel.com/docs/limits
-- https://render.com/docs/free
-- https://render.com/docs/faq
-
-Render Free Postgres is not a durable choice: its free databases expire after 30 days. Use a separate managed database for persistent metadata.
-
-## 4. Database and artifact storage
-
-### Supabase Free — PostgreSQL candidate
-- Free tier currently lists 500 MB database size per project and 5 GB egress.
-- Free projects can pause after a week of low database activity.
-- Free tier does not include automatic backups or point-in-time recovery.
-- Documentation also describes a fixed 2 GB disk on Free; the 500 MB database quota is a separate plan quota.
-- Recommendation: development/demo metadata only. Export before schema changes or significant test data; do not store datasets or model binaries in PostgreSQL.
-
-Sources:
-- https://supabase.com/pricing
-- https://supabase.com/kb/faqs/platform/free-project-pausing
-- https://supabase.com/docs/guides/platform/database-size
-
-### Cloudflare R2 Standard — artifact candidate
-- Standard storage beyond the allowance: $0.015/GB-month.
-- Free monthly allowance: 10 GB-month storage, 1 million Class A operations, and 10 million Class B operations.
-- Internet egress is free. Infrequent Access has retrieval fees and does not receive the Standard free tier.
-- Recommendation: Standard storage for model weights, plots, reports, and checkpoints if durable artifact storage is needed. Store checksums, size, content type, run ID, and access policy in metadata. Confirm billing prerequisites before enabling.
-
-Source: https://developers.cloudflare.com/r2/pricing/
-
-## 5. Runtime AI provider strategy
-
-ChatGPT, Gemini/AI Studio, and DeepSeek Harness remain development collaborators, not deployed runtime dependencies.
-
-| Provider | Current evidence | Implication |
-|---|---|---|
-| Gemini Developer API | Pricing page lists a free tier for selected models; free-tier content may be used to improve Google products | Experiment candidate; do not send secrets or raw dataset data; verify model availability, limits, and terms |
-| DeepSeek API | Official rate card is token-priced and lists JSON output/tool calls; rates vary by model and peak/off-peak period | Potential low-cost option, not guaranteed free; meter and cap usage |
-| OpenAI API | API billing is separate from ChatGPT subscription; pricing must be checked at implementation | Adapter candidate only; ChatGPT plan does not imply API credits |
-
-Sources:
-- https://ai.google.dev/gemini-api/docs/pricing
-- https://api-docs.deepseek.com/quick_start/pricing/
-- https://platform.openai.com/docs/pricing
-
-Recommendation:
-1. Do not enable runtime model APIs during Phase 5 foundation work.
-2. Keep a provider-neutral interface with typed request/response schemas and explicit model IDs.
-3. In Phase 6, benchmark one provider first using synthetic/non-sensitive prompts.
-4. Record provider/model, token counts, estimated cost, latency, retries, and failure category.
-5. Enforce per-run and monthly budgets in application code; stop calls at the configured limit.
-6. Paid calls remain disabled until the owner approves provider and budget.
-7. Deterministic tools own validation, preprocessing, training, metrics, and artifact writes.
-
-## 6. Budget and operating model
-
-The ₹500/month ceiling is a hard maximum, not a target. Initial target is ₹0 recurring spend.
-
-| Cost area | Proposed usage | Planned paid spend | Control |
+| Cost component | Planned monthly use | Planned charge | Guardrail |
 |---|---|---:|---|
-| GitHub / Actions | Public-repository standard runners; short retention | ₹0 | Avoid larger runners and paid add-ons |
-| Codespaces | Stay within personal allowance | ₹0 | 2-core machine, short idle timeout |
-| Colab | Free interactive runtime | ₹0 | CPU required; no paid compute |
-| Frontend | Vercel Hobby if terms fit | ₹0 | Stay within included quotas |
-| API preview | Render Free | ₹0 | Accept cold starts; no upgrade |
-| Database | Supabase Free | ₹0 | Watch quota and pause behavior |
-| Artifacts | R2 Standard within free allowance | ₹0 | Monitor usage; no paid overages without approval |
-| Runtime AI | Disabled initially | ₹0 | Feature flag off; later app/provider caps |
-| **Total** | **Free-tier-only first iteration** | **₹0 planned** | **Stop before unapproved paid usage** |
+| GitHub + public Actions | PR CI, short smoke tests, 7-day artifacts | ₹0 | Public standard runners only; no larger runners |
+| Codespaces | 2-core sessions within personal allowance | ₹0 | Stop idle; no paid overage |
+| Colab | Occasional CPU-first sessions | ₹0 | No paid compute units; GPU optional |
+| Vercel Hobby | Personal static frontend within quota | ₹0 | No commercial use; no paid plan |
+| Render Free | One sleeping API preview | ₹0 | Accept cold starts; no upgrade |
+| Supabase Free | One metadata database within quota | ₹0 | Export; accept pause; no upgrade |
+| Cloudflare R2 Standard | Artifacts within free storage/operation allowances | ₹0 | Monitor usage; no paid overages |
+| Runtime AI APIs | Disabled | ₹0 | No API key or model calls |
+| **Total planned** | **Free-tier-only operation** | **₹0/month** | **₹500/month hard ceiling; no automatic paid fallback** |
 
-This is a target estimate, not a guarantee. It excludes taxes, exchange-rate changes, quota changes, and optional upgrades. Unmeasurable paid paths remain disabled.
+Assumptions: public GitHub repository; standard Actions runners; limited Codespaces use; no Colab paid units; Vercel remains personal/non-commercial; one Render Free preview; one Supabase Free project; R2 stays within allowances; no runtime AI calls. This is a quota-based estimate, not a guarantee under arbitrary usage. If a provider changes its free tier or requires paid activation, pause that component and request owner review.
 
-Controls:
-- No billing or paid-resource provisioning as part of this phase.
-- Record estimated provider and infrastructure usage.
-- Use provider spending limits where available, but do not rely on them alone.
-- Alert at 50%, 80%, and 100% of the ₹500 ceiling.
-- Block optional AI calls and paid compute at the configured ceiling.
-- Maintain a zero-cost fallback for every essential workflow.
-- Recheck prices, quotas, and terms immediately before implementation.
+### Hard budget policy
 
-## 7. CI and repository workflow proposal
+- ₹500/month is the hard ceiling; ₹0 is the operating target.
+- No service may silently upgrade, enable paid overages, or fall back to paid compute.
+- Before any paid feature is considered, calculate INR cost using then-current exchange rate and applicable tax, record source/date, and obtain fresh explicit approval.
+- Thresholds: 50% review; 80% freeze optional usage; 100% block optional paid usage.
+- Runtime AI, paid GPU, paid hosting, and paid database tiers remain disabled.
+- If usage cannot be measured or bounded, disable the paid path.
 
-- Protect main with pull-request review and required CI checks where repository settings/plan support them.
-- Use short-lived feature branches; do not push implementation directly to main.
-- PR checks: Python formatting/lint/tests, frontend lint/typecheck/build when present, dependency/security scan, and documentation checks where practical.
-- Use small deterministic smoke tests in PR CI; do not run full Fashion-MNIST training on every PR.
-- Run full training manually or on an explicitly scheduled workflow with concurrency controls and owner-visible summaries.
-- Public-repository standard GitHub-hosted runner usage is free; private-repository included usage and artifact storage are quota-limited.
-- Keep workflow artifacts short-lived (7–14 days); never upload secrets or raw dataset archives.
-- Use protected deployment environments for future deployment secrets and release workflows.
-- Merges, public releases, and production deployments remain owner-approved.
+## 4. Runtime AI decision
 
-Sources:
-- https://docs.github.com/en/actions/concepts/billing-and-usage
-- https://docs.github.com/en/billing/reference/product-usage-included
-- https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets
+**Decision: no runtime AI provider for the initial application foundation.**
 
-## 8. Proposed topology
+ChatGPT, Gemini/AI Studio, and DeepSeek Harness remain development collaborators only. Their subscriptions or interactive sessions do not provide deployed application API credentials or credits.
 
-Owner / AI collaborators → GitHub repository and PRs → GitHub Actions CI
+- Keep a provider-neutral interface and typed request/response schema for later.
+- In Phase 6, evaluate one API provider only if a concrete agent task requires it.
+- Benchmark with synthetic/non-sensitive prompts; record model, latency, token counts, estimated INR cost, failures, and retries.
+- Feature flag defaults to off; use strict per-run and monthly caps.
+- Never send secrets or raw Fashion-MNIST data to an LLM.
+- Deterministic code owns validation, preprocessing, training, evaluation, metrics, and artifact persistence.
 
-Codespaces → cloud development
+## 5. No-cost fallback and recovery matrix
 
-Vercel static frontend → Render FastAPI preview → Supabase PostgreSQL
+| Component | Failure / limit | No-cost fallback and recovery |
+|---|---|---|
+| Codespaces | Quota exhausted/session lost | Use GitHub web editing for docs; wait for quota reset; restore from Git; do not switch to paid machine |
+| GitHub Actions | Runner unavailable/limit reached | Retry later; run deterministic checks in Codespaces; keep full training out of PR CI |
+| Colab | Runtime disconnect/GPU unavailable | Restart on CPU; re-download pinned dataset; use deterministic seeds and checkpoints in R2; rerun if storage unavailable |
+| Vercel Hobby | Usage cap or plan eligibility issue | Keep frontend build reproducible; evaluate Cloudflare Pages as separately reviewed static-host fallback; no automatic upgrade |
+| Render Free API | Sleeps/cold start/unavailable | Bounded retry; show service unavailable; use Codespaces API for development; never rely on process memory |
+| Supabase Free | Paused/unavailable/quota exceeded | Resume; restore metadata from logical export; schema migrations remain in Git; no paid DB fallback |
+| R2 | Limit/outage | Preserve artifact manifest/checksum; regenerate derived artifacts from run config; retry upload; never commit binaries to Git |
+| Runtime AI | Outage/rate limit/budget reached | Disable AI commentary/planning and use deterministic workflow/manual plan |
+| Cloud provider outage | Service unavailable | GitHub remains source of truth; preserve task state/configs in Git/exports; resume after recovery |
 
-FastAPI → Cloudflare R2 artifacts
+### Recovery invariants
 
-On-demand ML execution → Colab CPU-first runtime → pinned Fashion-MNIST upstream source
+1. Every ML run is reconstructable from dataset registry version, code revision, config, seed, and environment manifest.
+2. Worker memory and local filesystem are disposable; persisted metadata/artifacts or a reproducible rerun are authoritative.
+3. Every artifact has a checksum and metadata manifest; uploads are idempotent by run/artifact identity.
+4. Database schema changes are versioned migrations; export before risky changes.
+5. No credentials, dataset archives, checkpoints, or model weights are committed to Git.
+6. Optional service failure must not prevent deterministic ML work from running manually in a cloud notebook.
 
-FastAPI → optional provider adapter (Gemini / DeepSeek / OpenAI), disabled initially
+## 6. CI, branches, templates, and checks
 
-Topology assumptions:
-- Colab is an execution option, not a persistent worker until authenticated invocation and callback are proven.
-- Initially ML execution may be manually launched in Colab and return a validated result manifest.
-- The frontend/API/database/artifact combination is provisional and may be simplified after smoke testing.
-- This document does not provision any service.
+Repository workflow specification:
+- Feature branches and pull requests only; no direct implementation commits to `main`.
+- PRs identify scope, linked task/requirements, validation evidence, budget/security impact, and rollback.
+- Require owner review before merge; no AI collaborator or automation self-approves or merges its own change.
+- Protect `main` with required PR review and checks where repository plan/settings support them. Current branch-protection configuration is **unverified** because the connected GitHub integration cannot read repository administration settings. Owner must inspect GitHub Settings.
+- Existing Phase 2 dataset verification remains the provenance check; do not run full training on every PR.
+- Phase 5 CI adds Python format/lint, unit tests, type checks, frontend lint/typecheck/build, dependency/security scan, migration checks, and deterministic smoke tests as code exists.
+- Use pinned action versions/SHAs where practical, minimal workflow token permissions, and secrets only in protected environments.
+- Full training is manual/scheduled, with concurrency cancellation and a concise run manifest.
+- CI artifacts default to 7-day retention; never upload dataset archives, secrets, or large weights as routine PR artifacts.
+- Deployment workflows require protected environment approval; public release remains owner-approved.
 
-## 9. Open decisions requiring owner approval
+### Required checks by stage
 
-1. Approve/reject Vercel + Render preview + Supabase + R2 + Colab as candidate topology.
-2. Confirm whether a sleeping Render API is acceptable for the portfolio demo.
-3. Approve Supabase Free for initial metadata, including inactivity pause and no-backup limitations.
-4. Approve Cloudflare R2 as artifact candidate and its account/billing prerequisites.
-5. Confirm runtime AI remains disabled until Phase 6 evaluation.
-6. Confirm whether GitHub rulesets/required checks should be configured; this report changes no repository settings.
+| Stage | Checks |
+|---|---|
+| Documentation-only PR | Markdown lint/link checks when configured; changed-file review; no secrets/binaries |
+| Backend PR (Phase 5+) | Format, lint, type/static check, pytest, migration validation, dependency audit |
+| Frontend PR (Phase 5+) | Lint, typecheck, unit tests, production build |
+| ML pipeline PR (Phase 7+) | Unit tests, dataset-validator fixtures, deterministic CPU smoke run; no full training |
+| Release/deployment | All required CI green, security/dependency review, migration/rollback check, owner approval |
 
-## 10. Phase 3 remaining acceptance work
+PR template and structured bug/feature issue forms have been added. Branch protection is recommended but not changed by this PR. Required check names should be configured only after workflows exist and pass.
 
-- [x] Verify Codespaces and Colab quotas/runtime constraints from official sources.
-- [x] Compare frontend/backend hosting and persistent API availability.
-- [x] Compare database and object storage, including retention and egress.
-- [x] Compare runtime AI providers and define provider-neutral adapter direction.
-- [ ] Complete usage-based monthly cost worksheet after expected request volume, retention, and runtime hours are estimated.
-- [ ] Confirm no-cost fallbacks and recovery procedure for each selected component.
-- [ ] Finalize dated topology and CI/checks specification.
-- [ ] Obtain owner approval for proposed providers and any paid usage.
-- [ ] Perform safe free-tier smoke tests after approval and account access.
+See [CI/CD specification](CI_CD.md).
 
-## 11. Phase gate
+## 7. Cloud-only and ephemeral execution evidence
 
-Phase 3 remains **in progress**. Research comparison is complete, but provider selections, usage-based cost estimates, owner approvals, and safe smoke tests are outstanding. Do not mark Phase 3 complete or begin Phase 4 until the acceptance criteria in DETAILED_PHASES.md are satisfied.
+**Phase 3 evidence:** Phase 2 Fashion-MNIST validation completed on a GitHub-hosted Actions runner. Colab's official operational model is interactive/on-demand; CPU fallback, external persistence, and restart semantics are documented. The architecture does not require a local IDE, manual Drive upload, notebook uptime, or GPU.
+
+**Not claimed:** No Vercel, Render, Supabase, or R2 account/service smoke test has been run, and no external resource was provisioned in Phase 3. Those integration tests are deferred to Phase 5, after the application skeleton and account access exist. This avoids creating unused cloud resources prematurely.
+
+## 8. Owner-approved choices and deferred actions
+
+The owner approved the zero-cost-first direction on 2026-11-30:
+- GitHub Codespaces + Actions
+- Google Colab Free
+- Vercel Hobby for personal/non-commercial frontend
+- Render Free for sleeping API preview
+- Supabase Free PostgreSQL for development/demo metadata
+- Cloudflare R2 Standard within free allowances
+- No runtime AI provider for the initial foundation
+
+Deferred:
+- Account creation, service provisioning, secrets, and external integration smoke tests until Phase 5.
+- Actual branch-protection settings until owner reviews repository settings and stable check names exist.
+- Runtime AI provider selection until Phase 6 demonstrates a need.
+- Any paid feature or expected spend; a separate explicit approval is required.
+
+## 9. Phase 3 acceptance checklist
+
+- [x] Select cloud IDE and interactive ML execution model.
+- [x] Select frontend/backend hosting direction with free-tier limitations.
+- [x] Select metadata database and artifact storage direction with recovery constraints.
+- [x] Decide runtime AI is not required for the initial foundation; provider adapter deferred.
+- [x] Document dated monthly cost model with ₹0 planned spend and ₹500 hard ceiling.
+- [x] Define no-cost fallbacks and ephemeral worker recovery invariants.
+- [x] Define CI, PR/review, branch protection, issue/PR templates, artifact retention, and security expectations.
+- [x] Demonstrate cloud-only execution/recovery model using Phase 2 Actions evidence and documented Colab restart behavior.
+- [x] Record owner approval of provider direction.
+- [ ] Provision external free-tier services and run integration smoke tests — **deferred to Phase 5**, not required to close this architecture/selection phase; no service has been provisioned.
+
+## 10. Phase gate
+
+**Phase 3 decision and planning gate: complete.** Provider direction, cost policy, fallbacks, cloud-only operating model, and CI workflow specification are recorded and owner-approved. External service provisioning and integration smoke tests are intentionally deferred to Phase 5, where the application skeleton can use them. No paid service, API key, external cloud resource, or production deployment has been enabled.
