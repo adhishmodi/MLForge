@@ -21,7 +21,8 @@ This directory is the project’s documentation source of truth. Requirements an
 | [datasets/README.md](datasets/README.md) | Dataset registry index and provenance records |
 | [datasets/FASHION_MNIST.md](datasets/FASHION_MNIST.md) | Fashion-MNIST source, license notice, retrieval, and validation contract |
 | [datasets/VERIFICATION_REPORT.md](datasets/VERIFICATION_REPORT.md) | Actual cloud download and validation evidence |
-| [TASKS.md](TASKS.md) | Phased implementation roadmap |
+| [DETAILED_PHASES.md](DETAILED_PHASES.md) | Full objectives, work packages, deliverables, dependencies, and acceptance gates for Phases 0–10 |
+| [TASKS.md](TASKS.md) | Concise phased implementation checklist |
 | [DECISIONS.md](DECISIONS.md) | Architecture decision log |
 | [CHANGELOG.md](CHANGELOG.md) | Project change history |
 
@@ -29,7 +30,8 @@ This directory is the project’s documentation source of truth. Requirements an
 - Phase 1 documentation baseline: merged to `main` via PR #1.
 - Selected initial benchmark: Fashion-MNIST.
 - Phase 2 dataset verification: complete; all four archives downloaded and all 11 validation assertions passed in GitHub Actions.
-- Application implementation: not started.
+- Detailed implementation roadmap: being added through a reviewed documentation PR.
+- Application implementation: not started; Phase 3 is the next phase.
 
 ## Change policy
 Update the relevant specification and decision record in the same pull request as any material design change. Do not silently contradict existing requirements.
