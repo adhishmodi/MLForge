@@ -5,6 +5,7 @@ All notable project changes are recorded here.
 ## [Unreleased]
 
 ### Added
+- Phase 3 dated cloud and AI ecosystem research, including Codespaces, Colab, hosting, PostgreSQL, object storage, runtime AI provider, budget, CI, and provisional topology comparisons.
 - Initial MLForge repository overview.
 - Phase 1 documentation baseline covering project brief, requirements, architecture, agent contracts, AI collaboration, technology stack, database, API, security, development workflow, testing, deployment, tasks, and decisions.
 - Fashion-MNIST recorded as the selected initial benchmark.
@@ -14,6 +15,7 @@ All notable project changes are recorded here.
 - Actual cloud verification report with archive sizes, checksums, IDX metadata, class distribution, and run provenance.
 
 ### Changed
+- Phase 3 marked in progress; first four research/comparison work packages have source-backed evidence. Provider approval and provisioning remain pending.
 - Phase 1 marked complete following merge of PR #1.
 - Phase 2 marked complete after GitHub Actions run #3 downloaded all four archives and passed all 11 validation assertions.
 
