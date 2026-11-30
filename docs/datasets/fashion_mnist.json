@@ -2,13 +2,48 @@
   "schema_version":"1.0",
   "id":"fashion-mnist",
   "name":"Fashion-MNIST",
-  "status":"source_metadata_verified_cloud_validation_pending",
-  "source":{"repository":"https://github.com/zalandoresearch/fashion-mnist","revision":"b2617bb6d3ffa2e429640350f613e3291e10b141","download_base":"https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/b2617bb6d3ffa2e429640350f613e3291e10b141/data/fashion/"},
-  "license":{"spdx_id":"MIT","copyright":"Copyright (c) 2017 Zalando SE","license_url":"https://github.com/zalandoresearch/fashion-mnist/blob/master/LICENSE","attribution":"Han Xiao, Kashif Rasul, Roland Vollgraf; Zalando Research","paper":"https://arxiv.org/abs/1708.07747","note":"Upstream repository declares MIT; review applicable rights and terms before redistribution."},
+  "status":"verified",
+  "source":{
+    "repository":"https://github.com/zalandoresearch/fashion-mnist",
+    "revision":"b2617bb6d3ffa2e429640350f613e3291e10b141",
+    "download_base":"https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/b2617bb6d3ffa2e429640350f613e3291e10b141/data/fashion/"
+  },
+  "license":{
+    "spdx_id":"MIT",
+    "copyright":"Copyright (c) 2017 Zalando SE",
+    "license_url":"https://github.com/zalandoresearch/fashion-mnist/blob/master/LICENSE",
+    "attribution":"Han Xiao, Kashif Rasul, Roland Vollgraf; Zalando Research",
+    "paper":"https://arxiv.org/abs/1708.07747",
+    "note":"Upstream repository declares MIT; review applicable rights and terms before redistribution."
+  },
   "format":{"container":"gzip","payload":"IDX","image_dtype":"uint8","image_shape":[28,28],"channels":1,"pixel_range":[0,255],"label_dtype":"uint8","label_range":[0,9]},
-  "splits":{"train":{"images":60000,"labels":60000,"images_file":"train-images-idx3-ubyte.gz","labels_file":"train-labels-idx1-ubyte.gz"},"test":{"images":10000,"labels":10000,"images_file":"t10k-images-idx3-ubyte.gz","labels_file":"t10k-labels-idx1-ubyte.gz"}},
+  "splits":{
+    "train":{"images":60000,"labels":60000,"images_file":"train-images-idx3-ubyte.gz","labels_file":"train-labels-idx1-ubyte.gz","examples_per_class":6000},
+    "test":{"images":10000,"labels":10000,"images_file":"t10k-images-idx3-ubyte.gz","labels_file":"t10k-labels-idx1-ubyte.gz","examples_per_class":1000}
+  },
   "classes":["T-shirt/top","Trouser","Pullover","Dress","Coat","Sandal","Shirt","Sneaker","Bag","Ankle boot"],
-  "integrity":{"algorithm":"MD5","purpose":"Match upstream checksums and detect accidental corruption; not cryptographic authenticity.","files":{"train-images-idx3-ubyte.gz":"8d4fb7e6c68d591d4c3dfef9ec88bf0d","train-labels-idx1-ubyte.gz":"25c81989df183df01b3e8a0aad5dffbe","t10k-images-idx3-ubyte.gz":"bef4ecab320f06d8554ea6380940ec79","t10k-labels-idx1-ubyte.gz":"bb300cfdad3c16e7a12a480ee83cd310"}},
+  "integrity":{
+    "algorithm":"MD5",
+    "purpose":"Match upstream published checksums and detect accidental corruption; not cryptographic authenticity.",
+    "verified":true,
+    "files":{
+      "train-images-idx3-ubyte.gz":{"md5":"8d4fb7e6c68d591d4c3dfef9ec88bf0d","compressed_bytes":26421880},
+      "train-labels-idx1-ubyte.gz":{"md5":"25c81989df183df01b3e8a0aad5dffbe","compressed_bytes":29515},
+      "t10k-images-idx3-ubyte.gz":{"md5":"bef4ecab320f06d8554ea6380940ec79","compressed_bytes":4422102},
+      "t10k-labels-idx1-ubyte.gz":{"md5":"bb300cfdad3c16e7a12a480ee83cd310","compressed_bytes":5148}
+    }
+  },
   "storage_policy":{"download_on_demand":true,"runtime_storage":"ephemeral","commit_dataset_files":false,"google_drive_upload_required":false},
-  "verification":{"command":"python tools/datasets/verify_fashion_mnist.py --download-dir /tmp/mlforge-fashion-mnist --report-path /tmp/fashion-mnist-verification.json","cloud_workflow":".github/workflows/verify-fashion-mnist.yml","last_execution":null}
+  "verification":{
+    "status":"passed",
+    "verified_at_utc":"2026-11-30T16:53:40.375243+00:00",
+    "workflow_run_id":46467072582,
+    "workflow_run_url":"https://github.com/adhishmodi/MLForge/actions/runs/46467072582",
+    "report":"docs/datasets/VERIFICATION_REPORT.md",
+    "json_artifact_id":15400473349,
+    "assertions_passed":11,
+    "assertions_total":11,
+    "total_compressed_bytes":30878645,
+    "total_compressed_mib":29.45
+  }
 }
