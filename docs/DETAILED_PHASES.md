@@ -647,7 +647,7 @@ A phase may be marked complete only when:
 
 ## 5. Current next action
 
-Continue **Phase 3 — Cloud and AI ecosystem** by completing usage-based cost estimates, no-cost fallback/recovery procedures, CI/checks specification, and owner review of the candidates in [PHASE_3_ECOSYSTEM_RESEARCH.md](PHASE_3_ECOSYSTEM_RESEARCH.md). Do not provision resources, create paid subscriptions, or finalize provider decisions without explicit owner approval.
+Start **Phase 4 — Implementation architecture design**. Use the approved Phase 3 topology and constraints in [PHASE_3_ECOSYSTEM_RESEARCH.md](PHASE_3_ECOSYSTEM_RESEARCH.md), [CI_CD.md](CI_CD.md), [TECH_STACK.md](TECH_STACK.md), and [DEPLOYMENT.md](DEPLOYMENT.md). External service provisioning and integration smoke tests belong to Phase 5; paid resources still require separate explicit approval.
 
 ## 6. Related source documents
 
