@@ -1,7 +1,7 @@
 # Fashion-MNIST dataset catalog entry
 
 **Registry ID:** `fashion-mnist`  
-**Status:** Upstream metadata verified; cloud execution pending  
+**Status:** Verified — cloud download and structural validation passed  
 **Role:** Sole initial MLForge benchmark
 
 ## Identity and attribution
@@ -13,8 +13,8 @@
 - **Paper:** Xiao, H., Rasul, K., and Vollgraf, R. (2017). *Fashion-MNIST: a Novel Image Dataset for Benchmarking Machine Learning Algorithms*. https://arxiv.org/abs/1708.07747
 - **License notice:** The upstream repository publishes an MIT license, Copyright © 2017 Zalando SE. Preserve the copyright and permission notice in copies/substantial portions and provide attribution. See https://github.com/zalandoresearch/fashion-mnist/blob/master/LICENSE. This records the upstream repository's declared license; downstream users remain responsible for reviewing applicable rights and terms.
 
-## Dataset contract
-| Property | Expected value |
+## Verified dataset contract
+| Property | Verified value |
 |---|---|
 | Total examples | 70,000 |
 | Training examples | 60,000 |
@@ -25,7 +25,7 @@
 | Classes | 10 |
 | Class balance | 6,000 train and 1,000 test examples per class |
 | Native format | Four gzip-compressed IDX files |
-| Approximate compressed size | About 30 MiB total; actual sizes recorded by verifier |
+| Total compressed size | 30,878,645 bytes (29.45 MiB) |
 
 ## Label mapping
 | Label | Class |
@@ -42,14 +42,14 @@
 | 9 | Ankle boot |
 
 ## Pinned retrieval manifest
-The verifier downloads all four original archives from the upstream repository at the pinned commit over HTTPS. It avoids the HTTP S3 links listed in the upstream README.
+The verifier downloads all four original archives from the upstream repository at the pinned commit over HTTPS.
 
-| File | Split/content | Examples | Upstream MD5 |
+| File | Split/content | Compressed bytes | Verified MD5 |
 |---|---|---:|---|
-| `train-images-idx3-ubyte.gz` | Train images | 60,000 | `8d4fb7e6c68d591d4c3dfef9ec88bf0d` |
-| `train-labels-idx1-ubyte.gz` | Train labels | 60,000 | `25c81989df183df01b3e8a0aad5dffbe` |
-| `t10k-images-idx3-ubyte.gz` | Test images | 10,000 | `bef4ecab320f06d8554ea6380940ec79` |
-| `t10k-labels-idx1-ubyte.gz` | Test labels | 10,000 | `bb300cfdad3c16e7a12a480ee83cd310` |
+| `train-images-idx3-ubyte.gz` | Train images | 26,421,880 | `8d4fb7e6c68d591d4c3dfef9ec88bf0d` |
+| `train-labels-idx1-ubyte.gz` | Train labels | 29,515 | `25c81989df183df01b3e8a0aad5dffbe` |
+| `t10k-images-idx3-ubyte.gz` | Test images | 4,422,102 | `bef4ecab320f06d8554ea6380940ec79` |
+| `t10k-labels-idx1-ubyte.gz` | Test labels | 5,148 | `bb300cfdad3c16e7a12a480ee83cd310` |
 
 The MD5 values are published by the upstream README and also used by torchvision's FashionMNIST loader. They support upstream compatibility and accidental-corruption detection, not modern cryptographic authenticity. The pinned HTTPS source revision provides stable retrieval provenance.
 
@@ -59,16 +59,14 @@ The MD5 values are published by the upstream README and also used by torchvision
 - Never commit dataset archives or extracted image binaries.
 - A missing cache must be recoverable by downloading again.
 - Do not upload raw data to Google Drive or send image contents to AI providers.
-- Preserve the official train/test split. A seeded validation subset may later be derived from training data only; the official test set remains held out.
+- Preserve the official train/test split. Any validation subset must be derived from training data only; the official test set remains held out.
 
-## Verification
-```bash
-python tools/datasets/verify_fashion_mnist.py \\
-  --download-dir /tmp/mlforge-fashion-mnist \\
-  --report-path /tmp/fashion-mnist-verification.json
-```
-The GitHub Actions workflow `.github/workflows/verify-fashion-mnist.yml` performs the same check on pull requests and on pushes to the Phase 2 branch. It retains a JSON report as a short-lived workflow artifact.
+## Verification evidence
+- **Workflow:** [Fashion-MNIST dataset verification](https://github.com/adhishmodi/MLForge/actions/workflows/verify-fashion-mnist.yml)
+- **Successful run:** [Run #3 — 46467072582](https://github.com/adhishmodi/MLForge/actions/runs/46467072582)
+- **JSON artifact:** `fashion-mnist-verification-report`, artifact ID `15400473349` (GitHub retention through 2026-12-14)
+- **Detailed record:** [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md)
 
-The verifier checks all four upstream MD5 values, gzip/IDX readability, IDX magic numbers, exact sample counts, 28×28 image dimensions, label range 0–9, balanced per-class counts, and image/label count agreement for both official splits.
+All four archives downloaded successfully. All four upstream MD5 values matched. The IDX image and label headers, exact counts, 28×28 dimensions, label range, per-class distribution, and train/test archive separation passed the 11 recorded assertions.
 
-**Evidence status:** This catalog records verified upstream metadata and expected properties. It does not claim a successful cloud download until the GitHub Actions run completes successfully.
+The verification report establishes source download and data structure only; it does not claim model training or model accuracy.
