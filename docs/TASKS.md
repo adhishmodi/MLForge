@@ -1,13 +1,13 @@
 # Project Roadmap and Tasks
 
-**Status:** Planning baseline. Tasks become implementation-ready after Phase 1 review.
+**Status:** Phase 1 documentation baseline merged; Phase 2 dataset verification in progress.
 
 ## Phase 0 — Project initialization
 
 - [x] Create GitHub repository.
 - [x] Establish initial README.
-- [ ] Review and approve Phase 1 documentation.
-- [ ] Merge documentation baseline after owner approval.
+- [x] Review and approve Phase 1 documentation.
+- [x] Merge documentation baseline after owner approval.
 
 ## Phase 1 — Documentation and specification
 
@@ -24,16 +24,16 @@
 - [x] Testing strategy.
 - [x] Deployment and budget strategy.
 - [x] Roadmap and decision log.
-- [ ] Owner review and approval.
+- [x] Owner review and approval; PR #1 merged to main.
 
 ## Phase 2 — Dataset verification
 
 - [x] Select Fashion-MNIST as the initial benchmark.
-- [ ] Verify upstream source, license/attribution, retrieval method, and checksum details.
-- [ ] Test direct download from the selected cloud runtime.
-- [ ] Verify sample counts, image dimensions, labels, and split integrity.
-- [ ] Record dataset provenance and validation report.
-- [ ] Finalize dataset registry entry.
+- [x] Verify upstream source, published license notice/attribution, pinned retrieval revision, and published MD5 checksums.
+- [ ] Test direct download from a cloud runtime and retain execution evidence.
+- [ ] Verify sample counts, image dimensions, labels, and split integrity using downloaded files.
+- [ ] Record completed dataset provenance and validation report.
+- [ ] Finalize dataset registry entry after successful cloud validation.
 
 ## Phase 3 — Cloud and AI ecosystem
 
