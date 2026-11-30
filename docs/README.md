@@ -23,6 +23,12 @@ This directory is the project’s documentation source of truth. Requirements an
 | [datasets/VERIFICATION_REPORT.md](datasets/VERIFICATION_REPORT.md) | Actual cloud download and validation evidence |
 | [DETAILED_PHASES.md](DETAILED_PHASES.md) | Full objectives, work packages, deliverables, dependencies, and acceptance gates for Phases 0–10 |
 | [PHASE_3_ECOSYSTEM_RESEARCH.md](PHASE_3_ECOSYSTEM_RESEARCH.md) | Owner-approved cloud topology, dated quotas, cost model, fallbacks, and Phase 3 acceptance evidence |
+| [IMPLEMENTATION_DESIGN.md](IMPLEMENTATION_DESIGN.md) | Phase 4 component boundaries, dependency direction, runtime and failure design |
+| [API_CONTRACTS.md](API_CONTRACTS.md) | Phase 4 endpoint and request/response contract draft |
+| [PHASE_4_DATABASE_SCHEMA.md](PHASE_4_DATABASE_SCHEMA.md) | Phase 4 relational schema, ERD, indexes, constraints, and migration policy |
+| [WORKER_CONTRACTS.md](WORKER_CONTRACTS.md) | Versioned ML run, dispatch, status, result, failure, and artifact contracts |
+| [AGENT_TOOL_CONTRACTS.md](AGENT_TOOL_CONTRACTS.md) | Agent envelopes, allowlisted tools, permission and approval rules |
+| [PHASE_4_TRACEABILITY.md](PHASE_4_TRACEABILITY.md) | P0 SRS-to-component/contract/test traceability map |
 | [CI_CD.md](CI_CD.md) | Branch/review policy, CI stages, workflow security, artifact retention, and GitHub collaboration specification |
 | [TASKS.md](TASKS.md) | Concise phased implementation checklist |
 | [DECISIONS.md](DECISIONS.md) | Architecture decision log |
@@ -33,7 +39,7 @@ This directory is the project’s documentation source of truth. Requirements an
 - Selected initial benchmark: Fashion-MNIST.
 - Phase 2 dataset verification: complete; all four archives downloaded and all 11 validation assertions passed in GitHub Actions.
 - Phase 3: decision gate complete; external free-tier integration smoke tests are scheduled for Phase 5 after the app skeleton exists.
-- Phase 4: implementation architecture design is next.
+- Phase 4: in progress; first draft of module, API, database, worker, agent/tool, and P0 traceability contracts is on a review branch. Owner decisions and contract consistency review remain open.
 - Application implementation: not started.
 
 ## Change policy
