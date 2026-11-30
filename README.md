@@ -4,7 +4,7 @@
 
 MLForge is a cloud-first portfolio project that coordinates specialized AI agents and deterministic ML tooling to turn a dataset and an experiment goal into a reproducible machine-learning workflow: data validation, preprocessing, training, evaluation, comparison, and deployment preparation.
 
-> **Current status:** Planning and documentation. Phase 1 is being prepared for review. No application implementation is included yet.
+> **Current status:** Phase 1 documentation foundation merged. Phase 2 is verifying the selected Fashion-MNIST dataset; application implementation has not started.
 
 ## Project goals
 
@@ -17,7 +17,9 @@ MLForge is a cloud-first portfolio project that coordinates specialized AI agent
 
 ## Initial benchmark
 
-**Fashion-MNIST** is the selected initial benchmark dataset. It contains 28×28 grayscale clothing images across 10 classes and supports a compact image-classification workflow. The dataset will be downloaded directly by a cloud execution runtime when needed; it will not be committed to Git or manually uploaded to Google Drive.
+**Fashion-MNIST** is the selected initial benchmark dataset. It contains 28×28 grayscale clothing images across 10 classes and supports a compact image-classification workflow. The dataset is downloaded directly by a cloud execution runtime when needed; it is not committed to Git or manually uploaded to Google Drive.
+
+See [the Fashion-MNIST dataset catalog](docs/datasets/FASHION_MNIST.md) for provenance, retrieval details, checksums, and validation status.
 
 ## Planned capabilities
 
@@ -41,7 +43,7 @@ MLForge is a cloud-first portfolio project that coordinates specialized AI agent
 
 ## Documentation
 
-See [docs/README.md](docs/README.md) for the documentation index and project decisions. The project specification, architecture, agent contracts, API and data design, security, testing, deployment, and task roadmap live under `docs/`.
+See [docs/README.md](docs/README.md) for the documentation index, dataset registry, project decisions, and roadmap.
 
 ## License
 
