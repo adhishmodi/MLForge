@@ -5,6 +5,10 @@ All notable project changes are recorded here.
 ## [Unreleased]
 
 ### Added
+- Phase 4 draft implementation design, API contracts, relational schema/ERD, worker/run contracts, agent/tool contracts, and P0 requirement traceability matrix.
+- Phase 4 execution checklist and roadmap status updated to reflect in-progress design work; no implementation or cloud provisioning performed.
+
+### Added
 - Phase 3 CI/CD collaboration specification, pull-request template, and structured bug/feature issue forms.
 - Phase 3 accepted zero-cost-first topology, cost worksheet, no-cost recovery matrix, and ADR-009 through ADR-011.
 - Phase 3 dated cloud and AI ecosystem decision record, including approved topology, Codespaces, Colab, hosting, PostgreSQL, object storage, runtime AI deferral, budget, CI, and recovery plan.
