@@ -57,3 +57,25 @@ This file records accepted and proposed project decisions. A decision marked **P
 - **Decision:** Begin with a modular backend and isolated ML worker interface; defer microservices, Kubernetes, vector databases, and distributed queues.
 - **Reason:** Reduce operational cost and complexity while validating the product.
 - **Consequence:** Keep module boundaries clean so components can be separated later if justified.
+
+
+## ADR-009 — Zero-cost-first cloud ecosystem
+
+- **Status:** Accepted by project owner on 2026-11-30; provisioning deferred
+- **Decision:** Use GitHub Codespaces and Actions, Google Colab Free, Vercel Hobby for personal non-commercial frontend hosting, Render Free for sleeping API preview, Supabase Free PostgreSQL for development/demo metadata, and Cloudflare R2 Standard for artifacts within free allowances.
+- **Reason:** Satisfy cloud-only workflow and portfolio goals while targeting ₹0 planned recurring spend under a ₹500/month hard ceiling.
+- **Consequences:** Accept sleep/pause/ephemeral limitations; keep database exports and artifact manifests; CPU is mandatory and GPU optional; external service smoke tests occur in Phase 5. Recheck quotas and terms before provisioning. No paid upgrade or billing activation is authorized.
+
+## ADR-010 — Defer runtime AI provider
+
+- **Status:** Accepted by project owner on 2026-11-30
+- **Decision:** Do not enable a deployed runtime LLM for the initial application foundation. Keep a provider-neutral typed adapter boundary and revisit in Phase 6 only if a concrete agent task requires it.
+- **Reason:** Deterministic ML work does not require an LLM; avoid API cost and unnecessary external dependency.
+- **Consequences:** ChatGPT, Gemini/AI Studio, and DeepSeek Harness remain development collaborators. API keys and runtime model calls are not required in Phase 5.
+
+## ADR-011 — Cloud-only recovery and cost guardrails
+
+- **Status:** Accepted by project owner on 2026-11-30
+- **Decision:** ₹500/month is a hard paid-spend ceiling; ₹0 is the planned operating cost. Paid overages, GPU compute, and service upgrades are disabled unless separately approved. Colab workers must be restartable and external state/artifacts must be recoverable.
+- **Reason:** Preserve affordability and reproducibility under ephemeral cloud runtimes.
+- **Consequences:** Use bounded retries, deterministic seeds/configuration, artifact checksums/manifests, database exports, and a no-cost fallback matrix. See [Phase 3 decision record](PHASE_3_ECOSYSTEM_RESEARCH.md).

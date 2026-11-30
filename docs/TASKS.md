@@ -1,6 +1,6 @@
 # Project Roadmap and Tasks
 
-**Status:** Phase 1 documentation baseline merged; Phase 2 dataset verification complete; Phase 3 is next.
+**Status:** Phases 1–3 complete; Phase 4 is next. See [Phase 3 decision record](PHASE_3_ECOSYSTEM_RESEARCH.md) and [CI/CD specification](CI_CD.md).
 
 The detailed scope, deliverables, dependencies, and acceptance gates for every phase are maintained in [DETAILED_PHASES.md](DETAILED_PHASES.md). This file is the concise execution checklist; do not treat a checkbox as complete without evidence.
 
@@ -37,14 +37,18 @@ The detailed scope, deliverables, dependencies, and acceptance gates for every p
 **Phase 2 evidence:** [Cloud verification report](datasets/VERIFICATION_REPORT.md) · [GitHub Actions](https://github.com/adhishmodi/MLForge/actions).
 
 ## Phase 3 — Cloud and AI ecosystem
-- [ ] Verify current Codespaces and Colab quotas, limits, and runtime constraints.
-- [ ] Compare frontend/backend hosting options and persistent API availability.
-- [ ] Compare database and object/artifact storage options, including retention and egress.
-- [ ] Compare optional runtime AI providers and define provider-neutral adapter requirements.
-- [ ] Build dated monthly cost worksheet covering hosting, DB, storage, compute, egress, and model APIs.
-- [ ] Define no-cost fallback paths and disable unmeasurable paid paths.
-- [ ] Define CI checks, branch protections/review expectations, and PR/issue templates.
-- [ ] Obtain owner approval for provider choices and any expected paid usage.
+
+**Status:** Complete — owner-approved zero-cost-first topology, ₹0 planned spend, ₹500 hard ceiling, fallback/recovery plan, and CI specification recorded. External service smoke tests are deferred to Phase 5.
+- [x] Verify current Codespaces and Colab quotas, limits, and runtime constraints (official sources; see [Phase 3 research](PHASE_3_ECOSYSTEM_RESEARCH.md)).
+- [x] Select frontend/backend hosting direction (Vercel Hobby personal-use frontend; Render Free preview API; see decision record).
+- [x] Compare database and object/artifact storage options, including retention and egress (Supabase and R2 candidates; see research).
+- [x] Compare optional runtime AI providers and decide no runtime provider is needed for the initial foundation; adapter deferred to Phase 6.
+- [x] Build dated monthly cost worksheet covering hosting, DB, storage, compute, egress, and model APIs (₹0 planned; ₹500 hard ceiling).
+- [x] Define no-cost fallback paths and disable unmeasurable paid paths.
+- [x] Define CI checks, branch protection/review expectations, and PR/issue templates (settings state remains unverified; enable when stable checks exist).
+- [x] Obtain owner approval for zero-cost-first provider direction; all paid usage remains separately gated.
+
+**Phase 3 evidence:** [Decision record](PHASE_3_ECOSYSTEM_RESEARCH.md) · [CI/CD specification](CI_CD.md) · [PR template](../.github/PULL_REQUEST_TEMPLATE.md) · [Bug form](../.github/ISSUE_TEMPLATE/bug_report.yml) · [Feature form](../.github/ISSUE_TEMPLATE/feature_request.yml).
 
 ## Phase 4 — Implementation architecture design
 - [ ] Define repository/module boundaries and dependency direction.

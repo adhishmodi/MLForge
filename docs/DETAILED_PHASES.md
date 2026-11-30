@@ -2,7 +2,7 @@
 
 **Document type:** Execution roadmap  
 **Status:** Planning baseline; future-phase choices remain subject to verification and owner approval  
-**Current milestone:** Phase 2 complete; Phase 3 is next  
+**Current milestone:** Phase 3 complete; Phase 4 is next  
 **Project constraints:** Cloud-only development and execution; Fashion-MNIST; CPU-capable baseline; optional GPU only; no manual Google Drive dataset upload; ₹500/month maximum paid-spend target; GitHub is the source of truth; no unapproved merges, public releases, or paid-resource provisioning.
 
 This document expands the checklist in [TASKS.md](TASKS.md) into actionable work packages, deliverables, dependencies, and acceptance gates. It does not silently approve a technology vendor, incur spending, or authorize deployment. Existing requirements and architecture documents remain authoritative where they are more specific.
@@ -27,7 +27,7 @@ This document expands the checklist in [TASKS.md](TASKS.md) into actionable work
 | 0 | Project initialization | Complete | Repository and working conventions exist |
 | 1 | Documentation and specification | Complete | Reviewed product and engineering baseline |
 | 2 | Dataset verification | Complete | Fashion-MNIST source and cloud validation evidence |
-| 3 | Cloud and AI ecosystem | Next | Approved, costed cloud/provider choices |
+| 3 | Cloud and AI ecosystem | Complete — owner-approved zero-cost-first decisions and operating model documented | Approved, costed cloud/provider choices |
 | 4 | Implementation architecture | Not started | Build-ready technical contracts and designs |
 | 5 | Application foundation | Not started | Working cloud-hosted application skeleton |
 | 6 | Agent orchestration | Not started | Safe, observable, approval-aware agent workflows |
@@ -105,7 +105,7 @@ Four official archives downloaded; all four published checksums matched; all 11 
 
 ## Phase 3 — Cloud and AI ecosystem
 
-**State:** Not started; next phase.
+**State:** Complete — owner-approved direction, ₹0 planned monthly spend, ₹500 hard ceiling, fallback/recovery model, and CI specification documented in [PHASE_3_ECOSYSTEM_RESEARCH.md](PHASE_3_ECOSYSTEM_RESEARCH.md) and [CI_CD.md](CI_CD.md).
 
 ### Objective
 Select a practical cloud development, application hosting, database, artifact storage, ML execution, and optional runtime-AI setup that can support the first vertical slice without exceeding the ₹500/month target.
@@ -170,11 +170,20 @@ Select a practical cloud development, application hosting, database, artifact st
 ### Dependencies and risks
 Depends on Phase 1 architecture and Phase 2 data verification. Main risks are changing free-tier quotas, service sleep limits, storage/egress charges, and over-reliance on interactive notebooks.
 
+### Completion evidence
+- [Phase 3 decision record and cost/recovery model](PHASE_3_ECOSYSTEM_RESEARCH.md)
+- [CI/CD and GitHub collaboration specification](CI_CD.md)
+- [PR template](../.github/PULL_REQUEST_TEMPLATE.md)
+- [Bug report form](../.github/ISSUE_TEMPLATE/bug_report.yml)
+- [Feature request form](../.github/ISSUE_TEMPLATE/feature_request.yml)
+- Owner approval recorded on 2026-11-30.
+- External service smoke tests are deferred to Phase 5; no accounts, paid services, or cloud resources were provisioned.
+
 ---
 
 ## Phase 4 — Implementation architecture design
 
-**State:** Not started; begins after Phase 3 decisions.
+**State:** Next phase; Phase 3 decision gate is complete.
 
 ### Objective
 Turn the logical Phase 1 architecture into build-ready module boundaries, schemas, interfaces, state transitions, and persistence contracts without prematurely implementing all application behavior.
@@ -638,7 +647,7 @@ A phase may be marked complete only when:
 
 ## 5. Current next action
 
-Start **Phase 3 — Cloud and AI ecosystem** with a read-only research and comparison task. Verify current quotas and pricing before choosing vendors. Produce a recommendation and cost worksheet for owner review. Do not provision resources, create paid subscriptions, or commit to a provider as part of the research task.
+Start **Phase 4 — Implementation architecture design**. Use the approved Phase 3 topology and constraints in [PHASE_3_ECOSYSTEM_RESEARCH.md](PHASE_3_ECOSYSTEM_RESEARCH.md), [CI_CD.md](CI_CD.md), [TECH_STACK.md](TECH_STACK.md), and [DEPLOYMENT.md](DEPLOYMENT.md). External service provisioning and integration smoke tests belong to Phase 5; paid resources still require separate explicit approval.
 
 ## 6. Related source documents
 
