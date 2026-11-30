@@ -1,6 +1,6 @@
 # Deployment and Cloud Operations
 
-**Status:** Proposed; provider selection is intentionally deferred until Phase 3.
+**Status:** Phase 3 provider direction approved 2026-11-30; provisioning deferred to Phase 5.
 
 ## 1. Constraints
 
@@ -21,14 +21,15 @@ Never reuse production secrets in development or preview.
 
 ## 3. Proposed topology
 
-- Frontend: static or managed frontend hosting.
-- Backend: persistent Python application hosting.
-- Database: managed PostgreSQL with backup/export strategy.
-- ML execution: on-demand Colab or approved cloud worker.
-- Artifacts: object storage with access controls and lifecycle rules.
-- AI providers: optional APIs behind provider adapters.
+- Frontend: Vercel Hobby for personal, non-commercial portfolio use only.
+- Backend preview: Render Free Web Service; expect 15-minute idle sleep, cold starts, and ephemeral filesystem.
+- Database: Supabase Free PostgreSQL for development/demo metadata; export regularly and expect inactivity pause.
+- ML execution: Google Colab Free, CPU-first and manually/on-demand; never assume GPU or notebook uptime.
+- Artifacts: Cloudflare R2 Standard, private objects within free allowances.
+- Cloud development and CI: GitHub Codespaces and GitHub Actions standard hosted runners.
+- Runtime AI: no provider enabled initially; provider-neutral adapter deferred to Phase 6.
 
-The final providers will be chosen only after reviewing current pricing, free quotas, regional availability, cold-start/runtime constraints, and integration fit. Do not assume that any named service is permanently free.
+The approved topology and dated quotas are recorded in [PHASE_3_ECOSYSTEM_RESEARCH.md](PHASE_3_ECOSYSTEM_RESEARCH.md). Recheck terms before provisioning; do not assume any named service is permanently free.
 
 ## 4. Ephemeral compute model
 
@@ -71,6 +72,6 @@ Track model API usage, hosting, database, storage, egress, and compute. If usage
 - Rate limits and provider usage caps.
 - Rollback to a known-good revision.
 
-## 8. Open decisions
+## 8. Deferred decisions and provisioning gate
 
-Hosting vendor, region, database tier, artifact store, worker execution mechanism, and monitoring provider are Phase 3 decisions. No infrastructure should be provisioned as a consequence of this document alone.
+Hosting/database/artifact direction is approved at the free-tier planning level. Region selection, account provisioning, secrets, worker integration, monitoring provider, and runtime AI model remain deferred to implementation phases. No resource is provisioned by this document. Paid features require fresh explicit approval.
