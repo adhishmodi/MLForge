@@ -1,6 +1,6 @@
 # Fashion-MNIST dataset catalog entry
 
-**Registry ID:** \`fashion-mnist\`  
+**Registry ID:** `fashion-mnist`  
 **Status:** Upstream metadata verified; cloud execution pending  
 **Role:** Sole initial MLForge benchmark
 
@@ -9,7 +9,7 @@
 - **Creators:** Han Xiao, Kashif Rasul, Roland Vollgraf
 - **Origin:** Zalando article images; published by Zalando Research
 - **Canonical repository:** https://github.com/zalandoresearch/fashion-mnist
-- **Pinned source revision:** \`b2617bb6d3ffa2e429640350f613e3291e10b141\`
+- **Pinned source revision:** `b2617bb6d3ffa2e429640350f613e3291e10b141`
 - **Paper:** Xiao, H., Rasul, K., and Vollgraf, R. (2017). *Fashion-MNIST: a Novel Image Dataset for Benchmarking Machine Learning Algorithms*. https://arxiv.org/abs/1708.07747
 - **License notice:** The upstream repository publishes an MIT license, Copyright © 2017 Zalando SE. Preserve the copyright and permission notice in copies/substantial portions and provide attribution. See https://github.com/zalandoresearch/fashion-mnist/blob/master/LICENSE. This records the upstream repository's declared license; downstream users remain responsible for reviewing applicable rights and terms.
 
@@ -46,10 +46,10 @@ The verifier downloads all four original archives from the upstream repository a
 
 | File | Split/content | Examples | Upstream MD5 |
 |---|---|---:|---|
-| \`train-images-idx3-ubyte.gz\` | Train images | 60,000 | \`8d4fb7e6c68d591d4c3dfef9ec88bf0d\` |
-| \`train-labels-idx1-ubyte.gz\` | Train labels | 60,000 | \`25c81989df183df01b3e8a0aad5dffbe\` |
-| \`t10k-images-idx3-ubyte.gz\` | Test images | 10,000 | \`bef4ecab320f06d8554ea6380940ec79\` |
-| \`t10k-labels-idx1-ubyte.gz\` | Test labels | 10,000 | \`bb300cfdad3c16e7a12a480ee83cd310\` |
+| `train-images-idx3-ubyte.gz` | Train images | 60,000 | `8d4fb7e6c68d591d4c3dfef9ec88bf0d` |
+| `train-labels-idx1-ubyte.gz` | Train labels | 60,000 | `25c81989df183df01b3e8a0aad5dffbe` |
+| `t10k-images-idx3-ubyte.gz` | Test images | 10,000 | `bef4ecab320f06d8554ea6380940ec79` |
+| `t10k-labels-idx1-ubyte.gz` | Test labels | 10,000 | `bb300cfdad3c16e7a12a480ee83cd310` |
 
 The MD5 values are published by the upstream README and also used by torchvision's FashionMNIST loader. They support upstream compatibility and accidental-corruption detection, not modern cryptographic authenticity. The pinned HTTPS source revision provides stable retrieval provenance.
 
@@ -62,12 +62,12 @@ The MD5 values are published by the upstream README and also used by torchvision
 - Preserve the official train/test split. A seeded validation subset may later be derived from training data only; the official test set remains held out.
 
 ## Verification
-\`\`\`bash
+```bash
 python tools/datasets/verify_fashion_mnist.py \\
   --download-dir /tmp/mlforge-fashion-mnist \\
   --report-path /tmp/fashion-mnist-verification.json
-\`\`\`
-The GitHub Actions workflow \`.github/workflows/verify-fashion-mnist.yml\` performs the same check on pull requests and can be manually dispatched. It retains a JSON report as a short-lived workflow artifact.
+```
+The GitHub Actions workflow `.github/workflows/verify-fashion-mnist.yml` performs the same check on pull requests and on pushes to the Phase 2 branch. It retains a JSON report as a short-lived workflow artifact.
 
 The verifier checks all four upstream MD5 values, gzip/IDX readability, IDX magic numbers, exact sample counts, 28×28 image dimensions, label range 0–9, balanced per-class counts, and image/label count agreement for both official splits.
 
