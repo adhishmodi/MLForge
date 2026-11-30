@@ -1,0 +1,46 @@
+name: Feature request
+description: Propose a scoped improvement to MLForge.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / opportunity
+      description: What user or engineering need does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable outcomes and tests.
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Project phase
+      options:
+        - Phase 3 — Cloud and AI ecosystem
+        - Phase 4 — Implementation architecture
+        - Phase 5 — Application foundation
+        - Phase 6 — Agent orchestration
+        - Phase 7 — ML pipeline
+        - Phase 8 — MLOps and results
+        - Phase 9 — Integration and hardening
+        - Phase 10 — Portfolio release
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Budget, security, and operational impact
+    validations:
+      required: false
