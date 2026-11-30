@@ -26,6 +26,19 @@ This records the selected direction and operational controls. Free-tier availabi
 
 This is a portfolio/development topology, not an always-on production SLA.
 
+```mermaid
+flowchart TD
+  OWNER[Owner and AI collaborators] --> GH[GitHub source of truth]
+  GH --> CI[GitHub Actions CI]
+  OWNER --> CS[Codespaces cloud IDE]
+  UI[Vercel Hobby static frontend] --> API[Render Free API preview]
+  API --> DB[(Supabase Free PostgreSQL)]
+  API --> R2[(Cloudflare R2 Standard artifacts)]
+  COLAB[Colab Free CPU-first runtime] --> DATA[Fashion-MNIST pinned upstream]
+  COLAB --> R2
+  API -. optional; disabled initially .-> LLM[Runtime AI adapter]
+```
+
 ## 2. Dated quota and pricing evidence
 
 Checked 2026-11-30 against official provider documentation:
