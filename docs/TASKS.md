@@ -1,6 +1,6 @@
 # Project Roadmap and Tasks
 
-**Status:** Phase 1 and Phase 2 complete; Phase 3 ecosystem research underway. See [Phase 3 research](PHASE_3_ECOSYSTEM_RESEARCH.md).
+**Status:** Phases 1–3 complete; Phase 4 is next. See [Phase 3 decision record](PHASE_3_ECOSYSTEM_RESEARCH.md) and [CI/CD specification](CI_CD.md).
 
 The detailed scope, deliverables, dependencies, and acceptance gates for every phase are maintained in [DETAILED_PHASES.md](DETAILED_PHASES.md). This file is the concise execution checklist; do not treat a checkbox as complete without evidence.
 
@@ -38,15 +38,17 @@ The detailed scope, deliverables, dependencies, and acceptance gates for every p
 
 ## Phase 3 — Cloud and AI ecosystem
 
-**Status:** In progress — initial provider/quota comparison documented in [PHASE_3_ECOSYSTEM_RESEARCH.md](PHASE_3_ECOSYSTEM_RESEARCH.md); selections and owner approvals remain open.
+**Status:** Complete — owner-approved zero-cost-first topology, ₹0 planned spend, ₹500 hard ceiling, fallback/recovery plan, and CI specification recorded. External service smoke tests are deferred to Phase 5.
 - [x] Verify current Codespaces and Colab quotas, limits, and runtime constraints (official sources; see [Phase 3 research](PHASE_3_ECOSYSTEM_RESEARCH.md)).
 - [x] Compare frontend/backend hosting options and persistent API availability (Vercel, Render, Cloudflare Pages candidates; see research).
 - [x] Compare database and object/artifact storage options, including retention and egress (Supabase and R2 candidates; see research).
 - [x] Compare optional runtime AI providers and define provider-neutral adapter direction; runtime AI remains disabled pending approval.
-- [ ] Build dated monthly cost worksheet covering hosting, DB, storage, compute, egress, and model APIs.
-- [ ] Define no-cost fallback paths and disable unmeasurable paid paths.
-- [ ] Define CI checks, branch protections/review expectations, and PR/issue templates.
-- [ ] Obtain owner approval for provider choices and any expected paid usage.
+- [x] Build dated monthly cost worksheet covering hosting, DB, storage, compute, egress, and model APIs (₹0 planned; ₹500 hard ceiling).
+- [x] Define no-cost fallback paths and disable unmeasurable paid paths.
+- [x] Define CI checks, branch protection/review expectations, and PR/issue templates (settings state remains unverified; enable when stable checks exist).
+- [x] Obtain owner approval for zero-cost-first provider direction; all paid usage remains separately gated.
+
+**Phase 3 evidence:** [Decision record](PHASE_3_ECOSYSTEM_RESEARCH.md) · [CI/CD specification](CI_CD.md) · [PR template](../.github/PULL_REQUEST_TEMPLATE.md) · [Bug form](../.github/ISSUE_TEMPLATE/bug_report.yml) · [Feature form](../.github/ISSUE_TEMPLATE/feature_request.yml).
 
 ## Phase 4 — Implementation architecture design
 - [ ] Define repository/module boundaries and dependency direction.
