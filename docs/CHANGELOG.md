@@ -7,7 +7,7 @@ All notable project changes are recorded here.
 ### Added
 - Phase 3 CI/CD collaboration specification, pull-request template, and structured bug/feature issue forms.
 - Phase 3 accepted zero-cost-first topology, cost worksheet, no-cost recovery matrix, and ADR-009 through ADR-011.
-- Phase 3 dated cloud and AI ecosystem research, including Codespaces, Colab, hosting, PostgreSQL, object storage, runtime AI provider, budget, CI, and provisional topology comparisons.
+- Phase 3 dated cloud and AI ecosystem decision record, including approved topology, Codespaces, Colab, hosting, PostgreSQL, object storage, runtime AI deferral, budget, CI, and recovery plan.
 - Initial MLForge repository overview.
 - Phase 1 documentation baseline covering project brief, requirements, architecture, agent contracts, AI collaboration, technology stack, database, API, security, development workflow, testing, deployment, tasks, and decisions.
 - Fashion-MNIST recorded as the selected initial benchmark.
@@ -18,7 +18,6 @@ All notable project changes are recorded here.
 
 ### Changed
 - Phase 3 marked complete in the execution blueprint and task checklist; external service smoke tests deferred to Phase 5 before provisioning/integration.
-- Phase 3 marked in progress; first four research/comparison work packages have source-backed evidence. Provider approval and provisioning remain pending.
 - Phase 1 marked complete following merge of PR #1.
 - Phase 2 marked complete after GitHub Actions run #3 downloaded all four archives and passed all 11 validation assertions.
 
