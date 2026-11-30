@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a reproducible defect in MLForge.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Report reproducible behavior. Do not include credentials, tokens, or private data."
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. ...\n2. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment / commit
+      placeholder: "Commit SHA, workflow run, browser/runtime"
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or screenshots (redacted)
+      description: Remove secrets and personal data.
+    validations:
+      required: false
