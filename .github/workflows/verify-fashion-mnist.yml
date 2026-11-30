@@ -1,0 +1,41 @@
+name: Fashion-MNIST dataset verification
+on:
+  push:
+    branches:
+      - feat/phase-2-fashion-mnist-verification
+    paths:
+      - ".github/workflows/verify-fashion-mnist.yml"
+      - "tools/datasets/**"
+      - "docs/datasets/**"
+      - "docs/TASKS.md"
+  pull_request:
+    paths:
+      - ".github/workflows/verify-fashion-mnist.yml"
+      - "tools/datasets/**"
+      - "docs/datasets/**"
+      - "docs/TASKS.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-fashion-mnist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Download and verify Fashion-MNIST
+        run: |
+          python tools/datasets/verify_fashion_mnist.py \
+            --download-dir "$RUNNER_TEMP/fashion-mnist" \
+            --report-path "$RUNNER_TEMP/fashion-mnist-verification.json"
+      - name: Preserve verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fashion-mnist-verification-report
+          path: ${{ runner.temp }}/fashion-mnist-verification.json
+          if-no-files-found: warn
+          retention-days: 14

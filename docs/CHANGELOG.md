@@ -8,8 +8,17 @@ All notable project changes are recorded here.
 - Initial MLForge repository overview.
 - Phase 1 documentation baseline covering project brief, requirements, architecture, agent contracts, AI collaboration, technology stack, database, API, security, development workflow, testing, deployment, tasks, and decisions.
 - Fashion-MNIST recorded as the selected initial benchmark.
+- Phase 2 Fashion-MNIST dataset catalog and machine-readable registry.
+- Pinned upstream retrieval revision, published checksum manifest, and standard-library validation tool.
+- Cloud GitHub Actions workflow for downloading and validating the four official IDX archives.
+- Actual cloud verification report with archive sizes, checksums, IDX metadata, class distribution, and run provenance.
+
+### Changed
+- Phase 1 marked complete following merge of PR #1.
+- Phase 2 marked complete after GitHub Actions run #3 downloaded all four archives and passed all 11 validation assertions.
 
 ### Notes
-- No application code, dataset binaries, infrastructure, or runtime integrations are included in this documentation phase.
-- Dataset source/license/download verification remains a Phase 2 activity.
-- Phase 1 is pending owner review and approval.
+- Dataset binaries remain outside Git.
+- Cloud verification used ephemeral GitHub-hosted runner storage; no manual Drive upload or local environment was used.
+- No paid infrastructure or production deployment was provisioned.
+- The validation report confirms dataset integrity and structure; model training belongs to a later phase.

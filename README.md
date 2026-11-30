@@ -4,10 +4,9 @@
 
 MLForge is a cloud-first portfolio project that coordinates specialized AI agents and deterministic ML tooling to turn a dataset and an experiment goal into a reproducible machine-learning workflow: data validation, preprocessing, training, evaluation, comparison, and deployment preparation.
 
-> **Current status:** Planning and documentation. Phase 1 is being prepared for review. No application implementation is included yet.
+> **Current status:** Phase 1 documentation foundation merged. Phase 2 Fashion-MNIST source and cloud data verification completed. Application implementation has not started.
 
 ## Project goals
-
 - Orchestrate specialized agents through explicit, inspectable workflows.
 - Build reproducible ML experiments with tracked configurations, metrics, artifacts, and provenance.
 - Demonstrate classical ML and lightweight deep learning using a deliberately small benchmark.
@@ -16,11 +15,11 @@ MLForge is a cloud-first portfolio project that coordinates specialized AI agent
 - Keep human approval at consequential boundaries such as merging code, publishing deployments, and enabling paid resources.
 
 ## Initial benchmark
+**Fashion-MNIST** is the selected initial benchmark dataset. It contains 28×28 grayscale clothing images across 10 classes. Its four official archives have been downloaded and validated in a cloud GitHub Actions runner; the dataset is not committed to Git or manually uploaded to Google Drive.
 
-**Fashion-MNIST** is the selected initial benchmark dataset. It contains 28×28 grayscale clothing images across 10 classes and supports a compact image-classification workflow. The dataset will be downloaded directly by a cloud execution runtime when needed; it will not be committed to Git or manually uploaded to Google Drive.
+See [the Fashion-MNIST dataset catalog](docs/datasets/FASHION_MNIST.md) and [the completed cloud verification report](docs/datasets/VERIFICATION_REPORT.md).
 
 ## Planned capabilities
-
 1. Dataset registration, download, integrity checks, and schema validation.
 2. Reproducible preprocessing and experiment configuration.
 3. Baseline and CNN training workflows.
@@ -30,7 +29,6 @@ MLForge is a cloud-first portfolio project that coordinates specialized AI agent
 7. Deployment preparation with explicit human approval.
 
 ## Development principles
-
 - Documentation-first; requirements and architecture are reviewed before implementation.
 - Cloud-only workflow, with ephemeral compute treated as disposable.
 - CPU-compatible baseline and fallback paths; GPU is optional, never assumed.
@@ -40,9 +38,7 @@ MLForge is a cloud-first portfolio project that coordinates specialized AI agent
 - No automatic merge or production deployment without user approval.
 
 ## Documentation
-
-See [docs/README.md](docs/README.md) for the documentation index and project decisions. The project specification, architecture, agent contracts, API and data design, security, testing, deployment, and task roadmap live under `docs/`.
+See [docs/README.md](docs/README.md) for the documentation index, dataset registry, project decisions, and roadmap.
 
 ## License
-
 No license has been selected yet. Until a license is added, all rights are reserved by the repository owner. Dataset terms are separate and must be respected independently.

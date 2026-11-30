@@ -18,17 +18,18 @@ This directory is the project’s documentation source of truth. Requirements an
 | [DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md) | Branching, issues, reviews, and contribution rules |
 | [TESTING_STRATEGY.md](TESTING_STRATEGY.md) | Verification levels and acceptance gates |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Cloud deployment and cost controls |
+| [datasets/README.md](datasets/README.md) | Dataset registry index and provenance records |
+| [datasets/FASHION_MNIST.md](datasets/FASHION_MNIST.md) | Fashion-MNIST source, license notice, retrieval, and validation contract |
+| [datasets/VERIFICATION_REPORT.md](datasets/VERIFICATION_REPORT.md) | Actual cloud download and validation evidence |
 | [TASKS.md](TASKS.md) | Phased implementation roadmap |
 | [DECISIONS.md](DECISIONS.md) | Architecture decision log |
 | [CHANGELOG.md](CHANGELOG.md) | Project change history |
 
 ## Status
-
-- Documentation baseline: Phase 1, proposed for review.
+- Phase 1 documentation baseline: merged to `main` via PR #1.
 - Selected initial benchmark: Fashion-MNIST.
-- Implementation status: not started.
-- Dataset execution verification: not performed by this documentation change.
+- Phase 2 dataset verification: complete; all four archives downloaded and all 11 validation assertions passed in GitHub Actions.
+- Application implementation: not started.
 
 ## Change policy
-
 Update the relevant specification and decision record in the same pull request as any material design change. Do not silently contradict existing requirements.
