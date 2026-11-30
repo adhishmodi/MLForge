@@ -40,9 +40,9 @@ The detailed scope, deliverables, dependencies, and acceptance gates for every p
 
 **Status:** Complete — owner-approved zero-cost-first topology, ₹0 planned spend, ₹500 hard ceiling, fallback/recovery plan, and CI specification recorded. External service smoke tests are deferred to Phase 5.
 - [x] Verify current Codespaces and Colab quotas, limits, and runtime constraints (official sources; see [Phase 3 research](PHASE_3_ECOSYSTEM_RESEARCH.md)).
-- [x] Compare frontend/backend hosting options and persistent API availability (Vercel, Render, Cloudflare Pages candidates; see research).
+- [x] Select frontend/backend hosting direction (Vercel Hobby personal-use frontend; Render Free preview API; see decision record).
 - [x] Compare database and object/artifact storage options, including retention and egress (Supabase and R2 candidates; see research).
-- [x] Compare optional runtime AI providers and define provider-neutral adapter direction; runtime AI remains disabled pending approval.
+- [x] Compare optional runtime AI providers and decide no runtime provider is needed for the initial foundation; adapter deferred to Phase 6.
 - [x] Build dated monthly cost worksheet covering hosting, DB, storage, compute, egress, and model APIs (₹0 planned; ₹500 hard ceiling).
 - [x] Define no-cost fallback paths and disable unmeasurable paid paths.
 - [x] Define CI checks, branch protection/review expectations, and PR/issue templates (settings state remains unverified; enable when stable checks exist).
