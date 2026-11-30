@@ -2,7 +2,7 @@
 
 **Document type:** Execution roadmap  
 **Status:** Planning baseline; future-phase choices remain subject to verification and owner approval  
-**Current milestone:** Phase 2 complete; Phase 3 is next  
+**Current milestone:** Phase 2 complete; Phase 3 research in progress  
 **Project constraints:** Cloud-only development and execution; Fashion-MNIST; CPU-capable baseline; optional GPU only; no manual Google Drive dataset upload; ₹500/month maximum paid-spend target; GitHub is the source of truth; no unapproved merges, public releases, or paid-resource provisioning.
 
 This document expands the checklist in [TASKS.md](TASKS.md) into actionable work packages, deliverables, dependencies, and acceptance gates. It does not silently approve a technology vendor, incur spending, or authorize deployment. Existing requirements and architecture documents remain authoritative where they are more specific.
@@ -27,7 +27,7 @@ This document expands the checklist in [TASKS.md](TASKS.md) into actionable work
 | 0 | Project initialization | Complete | Repository and working conventions exist |
 | 1 | Documentation and specification | Complete | Reviewed product and engineering baseline |
 | 2 | Dataset verification | Complete | Fashion-MNIST source and cloud validation evidence |
-| 3 | Cloud and AI ecosystem | Next | Approved, costed cloud/provider choices |
+| 3 | Cloud and AI ecosystem | In progress — research baseline prepared; owner decisions pending | Approved, costed cloud/provider choices |
 | 4 | Implementation architecture | Not started | Build-ready technical contracts and designs |
 | 5 | Application foundation | Not started | Working cloud-hosted application skeleton |
 | 6 | Agent orchestration | Not started | Safe, observable, approval-aware agent workflows |
@@ -105,7 +105,7 @@ Four official archives downloaded; all four published checksums matched; all 11 
 
 ## Phase 3 — Cloud and AI ecosystem
 
-**State:** Not started; next phase.
+**State:** In progress — initial comparison documented in [PHASE_3_ECOSYSTEM_RESEARCH.md](PHASE_3_ECOSYSTEM_RESEARCH.md); no providers or paid resources approved yet.
 
 ### Objective
 Select a practical cloud development, application hosting, database, artifact storage, ML execution, and optional runtime-AI setup that can support the first vertical slice without exceeding the ₹500/month target.
@@ -638,7 +638,7 @@ A phase may be marked complete only when:
 
 ## 5. Current next action
 
-Start **Phase 3 — Cloud and AI ecosystem** with a read-only research and comparison task. Verify current quotas and pricing before choosing vendors. Produce a recommendation and cost worksheet for owner review. Do not provision resources, create paid subscriptions, or commit to a provider as part of the research task.
+Continue **Phase 3 — Cloud and AI ecosystem** by completing usage-based cost estimates, no-cost fallback/recovery procedures, CI/checks specification, and owner review of the candidates in [PHASE_3_ECOSYSTEM_RESEARCH.md](PHASE_3_ECOSYSTEM_RESEARCH.md). Do not provision resources, create paid subscriptions, or finalize provider decisions without explicit owner approval.
 
 ## 6. Related source documents
 
