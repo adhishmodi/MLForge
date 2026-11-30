@@ -1,5 +1,13 @@
 name: Fashion-MNIST dataset verification
 on:
+  push:
+    branches:
+      - feat/phase-2-fashion-mnist-verification
+    paths:
+      - ".github/workflows/verify-fashion-mnist.yml"
+      - "tools/datasets/**"
+      - "docs/datasets/**"
+      - "docs/TASKS.md"
   pull_request:
     paths:
       - ".github/workflows/verify-fashion-mnist.yml"
@@ -28,6 +36,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: fashion-mnist-verification-report
-          path: \${{ runner.temp }}/fashion-mnist-verification.json
+          path: ${{ runner.temp }}/fashion-mnist-verification.json
           if-no-files-found: warn
           retention-days: 14
