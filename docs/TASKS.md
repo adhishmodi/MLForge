@@ -70,19 +70,16 @@ The detailed scope, deliverables, dependencies, and acceptance gates for every p
 No application code, migrations, secrets, paid resources, external accounts, or deployments were created in Phase 4. Implementation tests are deferred to later phases; none are claimed as passed.
 
 ## Phase 5 — Application foundation
+
+**Status:** In progress on PR #8. Only the initial cloud development and backend foundation slice is in this PR; database, authentication, frontend, and deployment work remain open.
+
 - [x] Establish the initial cloud-friendly Python backend structure, pinned direct dependencies, Codespaces Dev Container, and placeholder-only environment template (PR #8; transitive lockfile strategy explicitly deferred).
 - [x] Add FastAPI application factory, typed settings, process health/readiness endpoints, request correlation, structured logging, and safe error responses.
-- [x] Add backend unit tests and GitHub Actions lint/type/test checks.
+- [x] Add starter backend unit tests and GitHub Actions formatting, lint, type-check, and test workflow (execution evidence pending CI).
 - [ ] Implement database connectivity and initial migrations.
 - [ ] Implement owner authentication, sessions, and server-side authorization.
 - [ ] Implement responsive frontend shell and project CRUD.
 - [ ] Add frontend checks, dependency/security checks, and integration tests.
-- [ ] Deploy a cost-approved preview and run smoke tests.
-- [ ] Implement backend configuration, health/readiness, structured logs, and error handling.
-- [ ] Implement database connectivity and initial migrations.
-- [ ] Implement owner authentication, sessions, and server-side authorization.
-- [ ] Implement responsive frontend shell and project CRUD.
-- [ ] Add CI formatting, lint, type/static checks, tests, build, and dependency/security checks.
 - [ ] Deploy a cost-approved preview and run smoke tests.
 
 ## Phase 6 — Agent orchestration
