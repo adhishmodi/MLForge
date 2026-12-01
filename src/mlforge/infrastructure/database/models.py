@@ -108,7 +108,9 @@ class Workflow(TimestampMixin, Base):
     __tablename__ = "workflows"
     __table_args__ = (
         CheckConstraint(
-            "status IN ('queued','planning','awaiting_approval','running','cancel_requested','succeeded','failed','cancelled')",
+            "status IN ("
+            "'queued','planning','awaiting_approval','running',"
+            "'cancel_requested','succeeded','failed','cancelled')",
             name="ck_workflows_status",
         ),
         UniqueConstraint("project_id", "idempotency_key", name="uq_workflows_project_idempotency"),
@@ -253,7 +255,9 @@ class ExperimentAttempt(Base):
     __table_args__ = (
         CheckConstraint("attempt_number > 0", name="ck_attempts_number"),
         CheckConstraint(
-            "status IN ('queued','running','cancel_requested','succeeded','failed','cancelled','interrupted')",
+            "status IN ("
+            "'queued','running','cancel_requested','succeeded',"
+            "'failed','cancelled','interrupted')",
             name="ck_attempts_status",
         ),
         UniqueConstraint("experiment_id", "attempt_number", name="uq_attempts_experiment_number"),
