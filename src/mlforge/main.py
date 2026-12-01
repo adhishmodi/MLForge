@@ -59,9 +59,7 @@ def create_app() -> FastAPI:
             request_id_context.reset(token)
 
     @app.exception_handler(StarletteHTTPException)
-    async def http_error(
-        request: Request, exc: StarletteHTTPException
-    ) -> JSONResponse:
+    async def http_error(request: Request, exc: StarletteHTTPException) -> JSONResponse:
         return JSONResponse(
             status_code=exc.status_code,
             content={
@@ -75,9 +73,7 @@ def create_app() -> FastAPI:
         )
 
     @app.exception_handler(RequestValidationError)
-    async def validation_error(
-        _: Request, exc: RequestValidationError
-    ) -> JSONResponse:
+    async def validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
         details = [
             {"location": list(error["loc"]), "type": error["type"]}
             for error in exc.errors()
