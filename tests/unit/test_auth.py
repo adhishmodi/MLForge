@@ -45,6 +45,22 @@ def _settings() -> Settings:
     )
 
 
+async def _verify_and_close(verifier: SupabaseJWTVerifier, token: str) -> str:
+    try:
+        return await verifier.verify(token)
+    finally:
+        await verifier.close()
+
+
+async def _assert_invalid_and_close(verifier: SupabaseJWTVerifier, token: str) -> None:
+    try:
+        with pytest.raises(HTTPException) as error:
+            await verifier.verify(token)
+        assert error.value.status_code == 401
+    finally:
+        await verifier.close()
+
+
 def test_valid_owner_token_is_verified_without_returning_token() -> None:
     token, jwks = _token_and_jwks()
     transport = httpx.MockTransport(
@@ -53,10 +69,9 @@ def test_valid_owner_token_is_verified_without_returning_token() -> None:
     client = httpx.AsyncClient(transport=transport)
     verifier = SupabaseJWTVerifier(_settings(), client=client)
 
-    subject = asyncio.run(verifier.verify(token))
+    subject = asyncio.run(_verify_and_close(verifier, token))
 
     assert subject == "owner-subject"
-    asyncio.run(client.aclose())
 
 
 def test_invalid_signature_is_rejected() -> None:
@@ -67,12 +82,7 @@ def test_invalid_signature_is_rejected() -> None:
     )
     verifier = SupabaseJWTVerifier(_settings(), client=client)
 
-    try:
-        with pytest.raises(HTTPException) as error:
-            asyncio.run(verifier.verify(token))
-        assert error.value.status_code == 401
-    finally:
-        asyncio.run(client.aclose())
+    asyncio.run(_assert_invalid_and_close(verifier, token))
 
 
 def test_wrong_issuer_is_rejected() -> None:
@@ -114,7 +124,6 @@ def test_non_owner_subject_is_distinct_from_token_validation() -> None:
     )
     verifier = SupabaseJWTVerifier(_settings(), client=client)
 
-    subject = asyncio.run(verifier.verify(token))
+    subject = asyncio.run(_verify_and_close(verifier, token))
 
     assert subject != _settings().owner_subject
-    asyncio.run(client.aclose())
