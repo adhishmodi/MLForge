@@ -5,12 +5,12 @@ import json
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
+from cryptography.hazmat.primitives.asymmetric import rsa
 import httpx
 import jwt
 import pytest
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.testclient import TestClient
-from cryptography.hazmat.primitives.asymmetric import rsa
 
 from mlforge.config import Settings
 from mlforge.infrastructure.auth.jwt import SupabaseJWTVerifier, get_current_owner
@@ -143,3 +143,18 @@ def test_owner_dependency_denies_a_valid_non_owner_subject() -> None:
 
     assert response.status_code == 403
     assert response.json()["detail"] == "Forbidden."
+
+
+def test_owner_dependency_requires_bearer_token() -> None:
+    app = FastAPI()
+    app.state.jwt_verifier = object()
+    app.state.settings = _settings()
+
+    @app.get("/private")
+    async def private_route(owner: str = Depends(get_current_owner)) -> dict[str, str]:
+        return {"owner": owner}
+
+    with TestClient(app) as client:
+        response = client.get("/private")
+
+    assert response.status_code == 401
