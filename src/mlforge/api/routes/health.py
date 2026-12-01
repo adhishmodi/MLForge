@@ -16,7 +16,7 @@ async def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@router.get("/readyz", summary="Dependency readiness")
+@router.get("/readyz", summary="Dependency readiness", response_model=None)
 async def readiness(request: Request) -> dict[str, Any] | JSONResponse:
     """Check PostgreSQL connectivity without exposing connection details."""
     factory = getattr(request.app.state, "session_factory", None)
