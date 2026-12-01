@@ -69,3 +69,5 @@ The backend CI workflow:
 6. Runs PostgreSQL integration tests for schema creation, readiness, and owner foreign-key enforcement.
 
 No live database migration, Supabase project setup, public endpoint, or deployment is performed by CI.
+
+**CI evidence (2026-12-01):** Backend foundation run #42 passed. Ruff formatting/lint and mypy passed; Alembic upgrade, model parity, downgrade/upgrade, and PostgreSQL integration passed; pytest reported **12 passed** with one upstream Starlette/AnyIO deprecation warning. Fashion-MNIST verification run #45 also passed.
