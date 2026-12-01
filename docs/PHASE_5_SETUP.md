@@ -30,6 +30,10 @@ uvicorn mlforge.main:app --reload --host 0.0.0.0 --port 8000
 
 Open the forwarded port's `/healthz`, `/readyz`, or (in development only) `/docs` endpoint.
 
+## Database migrations
+
+When an approved non-production PostgreSQL URL is configured, apply the schema with `alembic upgrade head`. Never point this command at production or an unapproved database. See [Phase 5 database and authentication](PHASE_5_DATABASE_AUTH.md).
+
 ## Quality checks
 
 ```bash
@@ -46,11 +50,11 @@ The same checks run in GitHub Actions. The workflow does not train Fashion-MNIST
 - `.env.example` contains placeholders only.
 - Never commit `.env`, tokens, database URLs, Supabase service-role keys, or private object-store credentials.
 - Runtime AI is not configured or required.
-- Authentication, database migrations, and frontend setup are separate Phase 5 work packages and are not implemented by this initial foundation slice.
+- Database models, Alembic migrations, PostgreSQL readiness, and Supabase JWT verification are documented in [PHASE_5_DATABASE_AUTH.md](PHASE_5_DATABASE_AUTH.md). The frontend session transport and project CRUD remain in the next Phase 5 work package.
 
 ## Current readiness boundary
 
-`/healthz` reports process liveness. `/readyz` reports application-level readiness only. It does not claim that PostgreSQL, Supabase Auth, R2, or any other external service is reachable. Database-backed readiness will be added with the database integration work package.
+`/healthz` reports process liveness. `/readyz` performs a PostgreSQL `SELECT 1` check and returns 503 when the database is unconfigured or unavailable. It does not claim Supabase Auth or R2 availability.
 
 ## Budget and deployment
 
