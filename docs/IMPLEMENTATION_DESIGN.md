@@ -1,6 +1,6 @@
 # Phase 4 — Implementation Architecture Design
 
-**Status:** Final design baseline for owner review  
+**Status:** Owner-approved; merged to `main` through PR #6 on 2026-12-01  
 **Baseline:** Phase 1 logical architecture + Phase 3 approved zero-cost-first topology  
 **Scope:** Design only. No application code, cloud provisioning, secrets, paid resources, or deployment.
 
