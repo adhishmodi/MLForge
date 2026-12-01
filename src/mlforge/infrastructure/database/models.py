@@ -165,7 +165,9 @@ class WorkflowEvent(Base):
     )
 
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True)
-    workflow_id: Mapped[UUID] = mapped_column(ForeignKey("workflows.id", ondelete="RESTRICT"), nullable=False)
+    workflow_id: Mapped[UUID] = mapped_column(
+        ForeignKey("workflows.id", ondelete="RESTRICT"), nullable=False
+    )
     step_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("workflow_steps.id", ondelete="RESTRICT")
     )
@@ -195,7 +197,9 @@ class Approval(Base):
     )
 
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True)
-    workflow_id: Mapped[UUID] = mapped_column(ForeignKey("workflows.id", ondelete="RESTRICT"), nullable=False)
+    workflow_id: Mapped[UUID] = mapped_column(
+        ForeignKey("workflows.id", ondelete="RESTRICT"), nullable=False
+    )
     action_type: Mapped[str] = mapped_column(String(120), nullable=False)
     action_payload: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
     action_hash: Mapped[str] = mapped_column(String(71), nullable=False)
@@ -226,8 +230,12 @@ class Experiment(TimestampMixin, Base):
     )
 
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True)
-    project_id: Mapped[UUID] = mapped_column(ForeignKey("projects.id", ondelete="RESTRICT"), nullable=False)
-    workflow_id: Mapped[UUID] = mapped_column(ForeignKey("workflows.id", ondelete="RESTRICT"), nullable=False)
+    project_id: Mapped[UUID] = mapped_column(
+        ForeignKey("projects.id", ondelete="RESTRICT"), nullable=False
+    )
+    workflow_id: Mapped[UUID] = mapped_column(
+        ForeignKey("workflows.id", ondelete="RESTRICT"), nullable=False
+    )
     dataset_revision_id: Mapped[UUID] = mapped_column(
         ForeignKey("dataset_revisions.id", ondelete="RESTRICT"), nullable=False
     )
@@ -284,7 +292,9 @@ class Metric(Base):
     )
 
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True)
-    experiment_id: Mapped[UUID] = mapped_column(ForeignKey("experiments.id", ondelete="RESTRICT"), nullable=False)
+    experiment_id: Mapped[UUID] = mapped_column(
+        ForeignKey("experiments.id", ondelete="RESTRICT"), nullable=False
+    )
     evaluation_revision: Mapped[int] = mapped_column(Integer, nullable=False)
     split: Mapped[str] = mapped_column(String(16), nullable=False)
     metric_name: Mapped[str] = mapped_column(String(120), nullable=False)
@@ -303,7 +313,9 @@ class Artifact(Base):
     )
 
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True)
-    experiment_id: Mapped[UUID] = mapped_column(ForeignKey("experiments.id", ondelete="RESTRICT"), nullable=False)
+    experiment_id: Mapped[UUID] = mapped_column(
+        ForeignKey("experiments.id", ondelete="RESTRICT"), nullable=False
+    )
     kind: Mapped[str] = mapped_column(String(100), nullable=False)
     format: Mapped[str] = mapped_column(String(80), nullable=False)
     storage_key: Mapped[str] = mapped_column(String(1024), nullable=False, unique=True)
@@ -324,7 +336,9 @@ class AgentInvocation(Base):
     __tablename__ = "agent_invocations"
 
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True)
-    workflow_id: Mapped[UUID] = mapped_column(ForeignKey("workflows.id", ondelete="RESTRICT"), nullable=False)
+    workflow_id: Mapped[UUID] = mapped_column(
+        ForeignKey("workflows.id", ondelete="RESTRICT"), nullable=False
+    )
     step_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("workflow_steps.id", ondelete="RESTRICT")
     )
