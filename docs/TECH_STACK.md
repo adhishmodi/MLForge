@@ -12,8 +12,8 @@
 | Frontend | React + TypeScript + Vite in `apps/web` | Communicates only through versioned API |
 | Styling | Tailwind CSS or accessible lightweight component system | Choose during Phase 5 |
 | Database | PostgreSQL via Supabase Free direction | Metadata only; no binary datasets/models |
-| ORM/migrations | SQLAlchemy + Alembic | Controlled migration release step |
-| Authentication | Supabase Auth JWT | JWKS validation; configured single-owner subject allowlist; no app-managed passwords |
+| ORM/migrations | SQLAlchemy 2 async + Alembic | Implemented in PR #9; PostgreSQL migrations are checked in disposable CI |
+| Authentication | Supabase Auth JWT | PR #9 adds JWKS signature/issuer/audience/expiry validation and configured single-owner subject allowlist; no app-managed passwords |
 | ML | PyTorch + torchvision | Fashion-MNIST and compact CNN |
 | Baseline | scikit-learn | Classical baseline and metrics |
 | Artifact storage | Private Cloudflare R2 | Metadata/checksums in PostgreSQL; short-lived authorized access |
