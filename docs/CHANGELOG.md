@@ -6,6 +6,7 @@ All notable project changes are recorded here.
 
 ### Added
 - Started Phase 5 in PR #8 with the Codespaces backend scaffold, FastAPI health/readiness endpoints, structured request logging, starter tests, backend CI, and cloud setup guide.
+- Added Phase 5 PostgreSQL persistence in PR #9: 14 SQLAlchemy tables, Alembic initial migration, async session wiring, PostgreSQL readiness, and Supabase JWKS JWT verification with a single-owner allowlist.
 
 
 ### Changed
