@@ -2,7 +2,7 @@
 
 **Document type:** Execution roadmap  
 **Status:** Planning baseline; future-phase choices remain subject to verification and owner approval  
-**Current milestone:** Phase 3 complete; Phase 4 design baseline finalized, pending owner confirmation  
+**Current milestone:** Phase 4 complete and merged through PR #6; Phase 5 application foundation is next  
 **Project constraints:** Cloud-only development and execution; Fashion-MNIST; CPU-capable baseline; optional GPU only; no manual Google Drive dataset upload; ₹500/month maximum paid-spend target; GitHub is the source of truth; no unapproved merges, public releases, or paid-resource provisioning.
 
 This document expands the checklist in [TASKS.md](TASKS.md) into actionable work packages, deliverables, dependencies, and acceptance gates. It does not silently approve a technology vendor, incur spending, or authorize deployment. Existing requirements and architecture documents remain authoritative where they are more specific.
@@ -28,7 +28,7 @@ This document expands the checklist in [TASKS.md](TASKS.md) into actionable work
 | 1 | Documentation and specification | Complete | Reviewed product and engineering baseline |
 | 2 | Dataset verification | Complete | Fashion-MNIST source and cloud validation evidence |
 | 3 | Cloud and AI ecosystem | Complete — owner-approved zero-cost-first decisions and operating model documented | Approved, costed cloud/provider choices |
-| 4 | Implementation architecture | Design finalized on review branch; owner confirmation pending | Owner-approved build-ready technical contracts and designs |
+| 4 | Implementation architecture | Complete — owner-approved design merged through PR #6 | Build-ready technical contracts and designs |
 | 5 | Application foundation | Not started | Working cloud-hosted application skeleton |
 | 6 | Agent orchestration | Not started | Safe, observable, approval-aware agent workflows |
 | 7 | Fashion-MNIST ML pipeline | Not started | Reproducible CPU baseline and compact CNN |
@@ -183,7 +183,7 @@ Depends on Phase 1 architecture and Phase 2 data verification. Main risks are ch
 
 ## Phase 4 — Implementation architecture design
 
-**State:** Design work and cross-document consistency review finalized on branch `docs/phase-4-finalize-contracts`; owner confirmation is the remaining exit gate.
+**State:** Complete — final design baseline merged to `main` through [PR #6](https://github.com/adhishmodi/MLForge/pull/6) on 2026-12-01.
 
 ### Objective
 Turn the Phase 1 logical architecture and Phase 3 approved topology into build-ready module boundaries, schemas, interfaces, state transitions, and persistence contracts without prematurely implementing application behavior.
@@ -215,10 +215,10 @@ API `dataset_slug` resolves to database UUID/revision server-side. `experiments.
 - [x] Worker interruption, retries, idempotency, and artifact persistence behavior defined.
 - [x] Agent least-privilege and no-self-approval boundaries defined.
 - [x] Budget, cloud-only, CPU-first, dataset, and provider-disabled constraints preserved.
-- [ ] Owner confirms the final decisions and approves the design baseline.
+- [x] Owner confirmed and merged the final decisions and design baseline through PR #6.
 
 ### Scope and evidence limits
-Phase 4 is documentation/design only. No application tests, database migrations, cloud smoke tests, resource provisioning, secrets, paid services, or deployments were run/created. Phase 5 and later must implement the contracts and produce executable evidence.
+Phase 4 was documentation/design only. No application tests, database migrations, cloud smoke tests, resource provisioning, secrets, paid services, or deployments were run/created. PR #6 is merged; Phase 5 must implement the contracts and produce executable evidence.
 
 ## Phase 5 — Application foundation
 
