@@ -4,6 +4,10 @@ All notable project changes are recorded here.
 
 ## [Unreleased]
 
+### Added
+- Started Phase 5 in PR #8 with the Codespaces backend scaffold, FastAPI health/readiness endpoints, structured request logging, starter tests, backend CI, and cloud setup guide.
+
+
 ### Changed
 - Marked Phase 4 complete after owner approval and merge of PR #6 (2026-12-01); Phase 5 Application Foundation is now the next milestone.
 - Updated the roadmap, task checklist, documentation index, and root README to reflect the merged Phase 4 baseline.
