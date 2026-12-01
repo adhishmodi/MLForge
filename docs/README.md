@@ -39,8 +39,8 @@ This directory is the project’s documentation source of truth. Requirements an
 - Selected initial benchmark: Fashion-MNIST.
 - Phase 2 dataset verification: complete; all four archives downloaded and all 11 validation assertions passed in GitHub Actions.
 - Phase 3: decision gate complete; external free-tier integration smoke tests are scheduled for Phase 5 after the app skeleton exists.
-- Phase 4: final design baseline prepared on a review branch; cross-document identifiers, enums, auth, manual worker dispatch, archive, and retention rules are aligned. Owner confirmation remains the Phase 5 gate.
-- Application implementation: not started.
+- Phase 4: complete; final design contracts and decisions were owner-approved and merged through PR #6 on 2026-12-01.
+- Phase 5 application foundation: next; implementation has not started.
 
 ## Change policy
 Update the relevant specification and decision record in the same pull request as any material design change. Do not silently contradict existing requirements.
