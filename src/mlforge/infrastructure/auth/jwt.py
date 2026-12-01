@@ -6,7 +6,7 @@ from typing import Any
 
 import httpx
 import jwt
-from fastapi import HTTPException, Request, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jwt import InvalidTokenError
 
@@ -101,8 +101,7 @@ class SupabaseJWTVerifier:
 
 async def get_current_owner(
     request: Request,
-    credentials: HTTPAuthorizationCredentials | None = __import__(
-        "fastapi").Depends(bearer_scheme),
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
 ) -> str:
     """Authenticate a bearer token and enforce the configured owner subject."""
     if credentials is None or credentials.scheme.lower() != "bearer":
