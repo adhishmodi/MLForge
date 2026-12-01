@@ -7,6 +7,8 @@ from typing import Any
 
 import httpx
 import jwt
+import pytest
+from fastapi import HTTPException
 from cryptography.hazmat.primitives.asymmetric import rsa
 
 from mlforge.config import Settings
@@ -66,17 +68,14 @@ def test_invalid_signature_is_rejected() -> None:
     verifier = SupabaseJWTVerifier(_settings(), client=client)
 
     try:
-        asyncio.run(verifier.verify(token))
-    except Exception as error:
-        assert getattr(error, "status_code", None) == 401
-    else:
-        raise AssertionError("Invalid signature was accepted.")
+        with pytest.raises(HTTPException) as error:
+            asyncio.run(verifier.verify(token))
+        assert error.value.status_code == 401
     finally:
         asyncio.run(client.aclose())
 
 
 def test_wrong_issuer_is_rejected() -> None:
-    token, jwks = _token_and_jwks()
     private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     public_jwk = json.loads(jwt.algorithms.RSAAlgorithm.to_jwk(private_key.public_key()))
     public_jwk.update({"kid": "test-key", "use": "sig", "alg": "RS256"})
@@ -101,11 +100,9 @@ def test_wrong_issuer_is_rejected() -> None:
     verifier = SupabaseJWTVerifier(_settings(), client=client)
 
     try:
-        asyncio.run(verifier.verify(token))
-    except Exception as error:
-        assert getattr(error, "status_code", None) == 401
-    else:
-        raise AssertionError("Token with wrong issuer was accepted.")
+        with pytest.raises(HTTPException) as error:
+            asyncio.run(verifier.verify(token))
+        assert error.value.status_code == 401
     finally:
         asyncio.run(client.aclose())
 
