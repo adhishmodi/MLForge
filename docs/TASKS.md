@@ -1,6 +1,6 @@
 # Project Roadmap and Tasks
 
-**Status:** Phases 1–3 complete; Phase 4 design baseline and consistency review finalized on a review branch, pending owner confirmation. See [Phase 4 final decisions](PHASE_4_FINAL_DECISIONS.md).
+**Status:** Phases 1–4 complete; Phase 4 final design baseline merged through [PR #6](https://github.com/adhishmodi/MLForge/pull/6). Phase 5 is next. See [Phase 4 final decisions](PHASE_4_FINAL_DECISIONS.md).
 
 The detailed scope, deliverables, dependencies, and acceptance gates for every phase are maintained in [DETAILED_PHASES.md](DETAILED_PHASES.md). This file is the concise execution checklist; do not treat a checkbox as complete without evidence.
 
@@ -52,7 +52,7 @@ The detailed scope, deliverables, dependencies, and acceptance gates for every p
 
 ## Phase 4 — Implementation architecture design
 
-**Status:** Design and cross-document consistency review finalized on branch `docs/phase-4-finalize-contracts`; owner confirmation remains pending.
+**Status:** Complete — owner-approved design baseline merged through PR #6.
 
 - [x] Define modular-monolith boundaries and single `src/mlforge` backend package; frontend in `apps/web`.
 - [x] Define canonical Pydantic contracts and generated OpenAPI/JSON Schema.
@@ -63,11 +63,11 @@ The detailed scope, deliverables, dependencies, and acceptance gates for every p
 - [x] Define reversible project archive and artifact/log retention defaults.
 - [x] Finalize agent/tool permissions, approval lifecycle, provider-disabled behavior, and P0 traceability.
 - [x] Cross-check API/database/worker/agent/implementation documents for matching IDs, statuses, timestamps, and ownership.
-- [ ] Owner confirms final decisions and approves the Phase 4 baseline.
+- [x] Owner confirms final decisions and merges the Phase 4 baseline through PR #6.
 
 **Evidence:** [Implementation design](IMPLEMENTATION_DESIGN.md) · [API contracts](API_CONTRACTS.md) · [Database schema](PHASE_4_DATABASE_SCHEMA.md) · [Worker contracts](WORKER_CONTRACTS.md) · [Agent/tool contracts](AGENT_TOOL_CONTRACTS.md) · [Traceability](PHASE_4_TRACEABILITY.md) · [Final decisions](PHASE_4_FINAL_DECISIONS.md).
 
-No application code, migrations, secrets, paid resources, external accounts, or deployments were created. Test execution is deferred to the implementation phases; no implementation test is claimed as passed.
+No application code, migrations, secrets, paid resources, external accounts, or deployments were created in Phase 4. Implementation tests are deferred to later phases; none are claimed as passed.
 
 ## Phase 5 — Application foundation
 - [ ] Establish cloud-friendly project structure, dependency management, and environment templates.
