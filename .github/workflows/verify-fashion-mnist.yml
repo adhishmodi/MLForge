@@ -2,6 +2,7 @@ name: Fashion-MNIST dataset verification
 on:
   push:
     branches:
+      - main
       - feat/phase-2-fashion-mnist-verification
     paths:
       - ".github/workflows/verify-fashion-mnist.yml"
