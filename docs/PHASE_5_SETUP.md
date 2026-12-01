@@ -1,0 +1,57 @@
+# Phase 5 — Cloud Development Setup
+
+This guide establishes the supported cloud-only development path for the first backend foundation slice.
+
+## Supported environment
+
+- GitHub repository and feature branches are the source of truth.
+- GitHub Codespaces is the development environment.
+- GitHub Actions runs automated checks on pull requests and pushes to `main`.
+- Python 3.11 is the pinned backend runtime for this slice.
+- The backend is installed from the repository's `pyproject.toml`.
+
+No local IDE, local database, manual dataset upload, or cloud resource provisioning is required for this foundation slice.
+
+## Start a Codespace
+
+1. Open the MLForge repository on GitHub.
+2. Select **Code → Codespaces → Create codespace on** the `feat/phase-5-app-foundation` branch (or the current approved feature branch).
+3. Wait for the Dev Container to finish its post-create command.
+4. Copy `.env.example` to `.env` only if local development settings need to be overridden. Keep real credentials out of the repository and Codespaces logs.
+5. Run the checks below from the Codespaces terminal.
+
+The Dev Container installs the project and development tools from pinned direct dependencies. Transitive dependency lock generation is intentionally deferred until the repository adopts and validates a committed lockfile strategy; do not claim a fully reproducible transitive lock at this stage.
+
+## Run the API
+
+```bash
+uvicorn mlforge.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Open the forwarded port's `/healthz`, `/readyz`, or (in development only) `/docs` endpoint.
+
+## Quality checks
+
+```bash
+ruff format --check .
+ruff check .
+mypy src
+pytest -q
+```
+
+The same checks run in GitHub Actions. The workflow does not train Fashion-MNIST or call paid model APIs.
+
+## Environment and secrets
+
+- `.env.example` contains placeholders only.
+- Never commit `.env`, tokens, database URLs, Supabase service-role keys, or private object-store credentials.
+- Runtime AI is not configured or required.
+- Authentication, database migrations, and frontend setup are separate Phase 5 work packages and are not implemented by this initial foundation slice.
+
+## Current readiness boundary
+
+`/healthz` reports process liveness. `/readyz` reports application-level readiness only. It does not claim that PostgreSQL, Supabase Auth, R2, or any other external service is reachable. Database-backed readiness will be added with the database integration work package.
+
+## Budget and deployment
+
+This setup uses the GitHub Codespaces allowance and GitHub Actions; actual availability depends on the account's current quota. No Supabase, Render, Vercel, or Cloudflare resource is created by this guide. No paid usage, deployment, or production setting is enabled.
