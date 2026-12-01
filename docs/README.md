@@ -28,7 +28,7 @@ This directory is the project’s documentation source of truth. Requirements an
 | [PHASE_4_DATABASE_SCHEMA.md](PHASE_4_DATABASE_SCHEMA.md) | Phase 4 relational schema, ERD, indexes, constraints, and migration policy |
 | [WORKER_CONTRACTS.md](WORKER_CONTRACTS.md) | Versioned ML run, dispatch, status, result, failure, and artifact contracts |
 | [AGENT_TOOL_CONTRACTS.md](AGENT_TOOL_CONTRACTS.md) | Agent envelopes, allowlisted tools, permission and approval rules |
-| [PHASE_4_TRACEABILITY.md](PHASE_4_TRACEABILITY.md) | P0 SRS-to-component/contract/test traceability map |
+| [PHASE_4_TRACEABILITY.md](PHASE_4_TRACEABILITY.md) | P0 SRS-to-component/contract/test traceability map |\n| [PHASE_4_FINAL_DECISIONS.md](PHASE_4_FINAL_DECISIONS.md) | Finalized Phase 4 architecture choices and Phase 5 gate |
 | [CI_CD.md](CI_CD.md) | Branch/review policy, CI stages, workflow security, artifact retention, and GitHub collaboration specification |
 | [TASKS.md](TASKS.md) | Concise phased implementation checklist |
 | [DECISIONS.md](DECISIONS.md) | Architecture decision log |
@@ -39,7 +39,7 @@ This directory is the project’s documentation source of truth. Requirements an
 - Selected initial benchmark: Fashion-MNIST.
 - Phase 2 dataset verification: complete; all four archives downloaded and all 11 validation assertions passed in GitHub Actions.
 - Phase 3: decision gate complete; external free-tier integration smoke tests are scheduled for Phase 5 after the app skeleton exists.
-- Phase 4: in progress; first draft of module, API, database, worker, agent/tool, and P0 traceability contracts is on a review branch. Owner decisions and contract consistency review remain open.
+- Phase 4: final design baseline prepared on a review branch; cross-document identifiers, enums, auth, manual worker dispatch, archive, and retention rules are aligned. Owner confirmation remains the Phase 5 gate.
 - Application implementation: not started.
 
 ## Change policy

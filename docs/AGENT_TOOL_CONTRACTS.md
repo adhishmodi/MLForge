@@ -1,139 +1,74 @@
 # Phase 4 — Agent and Tool Contracts
 
-**Status:** Draft for owner review  
-**Runtime provider:** Disabled initially; provider-neutral interface only  
+**Status:** Final design baseline for owner review  
+**Runtime provider:** Disabled; provider-neutral interface only  
 **Contract version:** `1.0`
 
-## 1. Common agent task envelope
+## 1. Common task and response envelopes
 
-```json
-{
-  "schema_version": "1.0",
-  "task_id": "UUID",
-  "workflow_id": "UUID",
-  "correlation_id": "UUID",
-  "role": "planner",
-  "objective": "Prepare a Fashion-MNIST experiment plan",
-  "context_refs": [],
-  "allowed_tools": ["dataset.get_registry"],
-  "deadline_at": "2026-11-30T13:00:00Z",
-  "limits": {
-    "max_tool_calls": 5,
-    "max_duration_seconds": 60,
-    "max_tokens": 0,
-    "max_cost_inr": 0
-  }
-}
-```
+Task envelope fields: schema_version, task_id, workflow_id, correlation_id, role, objective, authorized context_refs, server-issued allowed_tools, deadline_at, and limits (max_tool_calls, max_duration_seconds, max_tokens, max_cost_inr). Context references resolve server-side; secrets and full dataset contents are never placed in prompts. Zero token/cost limit means runtime AI is disabled.
 
-Context references resolve to authorized server-side records. Do not put secrets or full dataset contents in the prompt. A zero token/cost limit means runtime AI is disabled.
+Response envelope fields: schema_version, task_id, status (`completed|needs_input|blocked|failed`), summary, structured_output, evidence_refs, proposed_next_steps, warnings, errors, nullable provider/model/usage. A blocked/failed response cannot advance a workflow. Evidence refs must resolve to persisted deterministic outputs or source records.
 
-## 2. Common response envelope
+## 2. Initial roles
 
-```json
-{
-  "schema_version": "1.0",
-  "task_id": "UUID",
-  "status": "completed",
-  "summary": "Plan prepared from registered dataset metadata",
-  "structured_output": {},
-  "evidence_refs": [],
-  "proposed_next_steps": [],
-  "warnings": [],
-  "errors": [],
-  "provider": null,
-  "model": null,
-  "usage": null
-}
-```
+| Role | Responsibility | Permission boundary |
+|---|---|---|
+| Planner | Produce ordered plan/dependencies/expected outputs | Read project/dataset; propose only |
+| Dataset analyst | Interpret validation report and safe preprocessing suggestions | Read registry/report only |
+| Experiment planner | Propose baseline/CNN configs and evaluation protocol | Validate proposed run spec; cannot dispatch |
+| Result reviewer | Explain persisted metrics, limitations, anomalies | Read-only; cannot edit metrics |
+| Orchestrator | Request next allowed transition/action | Calls policy service; cannot bypass it |
 
-Statuses: `completed`, `needs_input`, `blocked`, `failed`. A response with `failed` or `blocked` cannot advance the workflow. Evidence references must resolve to persisted tool outputs or source records.
+MLOps/deployment planning may create proposals only; provisioning and publication remain owner-controlled.
 
-## 3. Initial role contracts
+## 3. Tool registry
 
-| Role | Input | Structured output | Permissions |
-|---|---|---|---|
-| Planner | objective, project, dataset registry | ordered plan steps, dependencies, expected outputs, approval flags | read project/dataset; propose plan |
-| Dataset analyst | dataset revision + validation report ref | findings, failed checks, safe preprocessing suggestions | read registry/report only |
-| Experiment planner | task, split policy, resource limits | baseline/CNN configs and evaluation protocol | propose validated run specs; no execution |
-| Result reviewer | persisted run/metrics/artifact refs | evidence-backed summary, limitations, anomalies | read-only |
-| Orchestrator | validated plan and current workflow | next permitted transition/action proposal | transition workflow through policy service only |
+Every tool defines stable ID/version, JSON Schema input/output, allowed roles, required scopes, allowed workflow states, timeout/retry, idempotency, audit/redaction, and deterministic implementation.
 
-MLOps/deployment planning is deferred; it may create a proposal but cannot provision or publish.
+| Tool ID | Allowed roles | Effect |
+|---|---|---|
+| `project.get` | all read roles | Read |
+| `dataset.get_registry` | planner, dataset analyst, experiment planner | Read |
+| `dataset.validate` | orchestrator | Deterministic validation |
+| `report.get_validation` | dataset analyst, reviewer | Read |
+| `workflow.propose_plan` | planner | Proposal only |
+| `workflow.request_approval` | orchestrator | Creates pending approval |
+| `run.validate_spec` | experiment planner, orchestrator | Validation only |
+| `run.submit` | orchestrator | Requests owner-gated manual dispatch |
+| `run.get_status` | all read roles | Read |
+| `evaluation.get_metrics` | result reviewer | Read |
+| `artifact.create_report` | result reviewer | Creates report artifact from persisted refs |
 
-## 4. Tool registry
+No `shell.exec`, arbitrary Python, unrestricted HTTP, arbitrary SQL, or raw filesystem tool exists.
 
-Each tool registration contains:
-- stable `tool_id` and semantic version;
-- description and JSON Schema/Pydantic input/output;
-- allowed agent roles;
-- required permission scopes;
-- workflow states in which it may run;
-- timeout and retry policy;
-- idempotency classification;
-- audit/redaction policy;
-- deterministic implementation reference.
+## 4. Permission evaluation
 
-Initial allowlist:
+Every call requires: registered/enabled tool; explicitly allowed role; permitted workflow state; server-verified owner/resource scope; strict schema/business validation; budget permission; matching unexpired owner approval where required; and valid idempotency. Server policy is authoritative. Model-supplied roles, tool names, permissions, or approval claims are untrusted.
 
-| Tool ID | Input | Allowed roles | Side effect |
-|---|---|---|---|
-| `project.get` | project ID | all read roles | read |
-| `dataset.get_registry` | dataset slug | planner, dataset analyst, experiment planner | read |
-| `dataset.validate` | registered dataset revision ID | orchestrator only | deterministic execution |
-| `report.get_validation` | validation report ID | dataset analyst, reviewer | read |
-| `workflow.propose_plan` | validated plan schema | planner | proposal only |
-| `workflow.request_approval` | action type + canonical payload | orchestrator | creates pending approval |
-| `run.validate_spec` | run specification | experiment planner, orchestrator | validation only |
-| `run.submit` | validated run spec + idempotency key | orchestrator | dispatch; approval/state checked |
-| `run.get_status` | run/attempt ID | all read roles | read |
-| `evaluation.get_metrics` | experiment ID | result reviewer | read |
-| `artifact.create_report` | report input refs | result reviewer | writes report artifact |
-
-No `shell.exec`, arbitrary Python, unrestricted HTTP, arbitrary SQL, or raw filesystem tool is registered.
-
-## 5. Permission evaluation
-
-A tool call is permitted only if all conditions hold:
-1. Tool is registered and enabled.
-2. Agent role is explicitly allowed.
-3. Workflow is in an allowed state.
-4. Caller has the required project/resource scope.
-5. Input passes strict schema and business validation.
-6. Budget policy permits the operation.
-7. Required owner approval exists and matches the canonical action hash.
-8. Idempotency policy permits this invocation.
-
-The server evaluates permissions on every call; model-supplied role/tool names are never trusted as authorization.
-
-## 6. Approval lifecycle
+## 5. Approval lifecycle
 
 ```mermaid
 stateDiagram-v2
   [*] --> pending
-  pending --> approved: owner approves matching action hash
+  pending --> approved: owner approves exact payload hash
   pending --> rejected: owner rejects
-  pending --> expired: expiry reached
+  pending --> expired: expiry
   pending --> cancelled: workflow cancelled
-  approved --> consumed: one-time action dispatched
-  approved --> expired: expiry reached before dispatch
+  approved --> consumed: action dispatched atomically
+  approved --> expired: expiry before dispatch
   rejected --> [*]
   expired --> [*]
   cancelled --> [*]
   consumed --> [*]
 ```
 
-Approval binds to action type, canonical payload hash, requester, workflow, and expiry. Approval is one-time and consumed atomically with dispatch. Any payload change requires a new approval. Agents cannot approve or consume approval on behalf of the owner.
+Approval binds action type, canonical payload SHA-256, workflow, requester, and expiry. It is one-time and consumed atomically with the consequential action. Payload changes require new approval. Agents and service identities cannot approve or consume approvals.
 
-## 7. Provider adapter boundary
+## 6. Provider boundary
 
-Define an interface such as `generate_structured(task, schema, limits) -> validated response`. Provider adapters must implement timeout, bounded retry, response parsing, schema validation, usage reporting, and safe error mapping. The default adapter is `DisabledProvider`, which returns a structured `provider_disabled` result without network calls. No runtime provider or key is selected in Phase 4.
+Interface: `generate_structured(task, schema, limits) -> validated response`. Adapters implement timeout, bounded retry, parsing, schema validation, usage reporting, and safe error mapping. Default `DisabledProvider` returns structured `provider_disabled` without network calls. No runtime provider/key is selected in Phase 4 or required in Phase 5.
 
-## 8. Security and audit
+## 7. Audit and security
 
-- Treat all model output, tool output, retrieved content, and user objectives as untrusted.
-- Validate model-generated structured output before state changes.
-- Record task, role, tool ID/version, input/output hashes, outcome, duration, and redacted error category.
-- Do not log full prompts by default; retain only minimum redacted context needed for debugging.
-- Never allow agent-generated content to alter permission scopes, budget limits, or approval requirements.
-- Agent invocation records do not prove a deterministic action succeeded; only tool result records do.
+Treat model output, tool output, retrieved content, and objectives as untrusted. Validate generated output before state changes. Record task/role/tool ID+version, input/output hashes, outcome, duration, and redacted error category. Do not log full prompts by default. Agent-generated content cannot change permissions, budget limits, or approval requirements. Invocation metadata is not proof that deterministic execution succeeded; persisted tool results are authoritative.
