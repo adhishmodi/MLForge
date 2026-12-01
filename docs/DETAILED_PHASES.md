@@ -2,7 +2,7 @@
 
 **Document type:** Execution roadmap  
 **Status:** Planning baseline; future-phase choices remain subject to verification and owner approval  
-**Current milestone:** Phase 3 complete; Phase 4 is next  
+**Current milestone:** Phase 3 complete; Phase 4 architecture design in progress  
 **Project constraints:** Cloud-only development and execution; Fashion-MNIST; CPU-capable baseline; optional GPU only; no manual Google Drive dataset upload; ₹500/month maximum paid-spend target; GitHub is the source of truth; no unapproved merges, public releases, or paid-resource provisioning.
 
 This document expands the checklist in [TASKS.md](TASKS.md) into actionable work packages, deliverables, dependencies, and acceptance gates. It does not silently approve a technology vendor, incur spending, or authorize deployment. Existing requirements and architecture documents remain authoritative where they are more specific.
@@ -28,7 +28,7 @@ This document expands the checklist in [TASKS.md](TASKS.md) into actionable work
 | 1 | Documentation and specification | Complete | Reviewed product and engineering baseline |
 | 2 | Dataset verification | Complete | Fashion-MNIST source and cloud validation evidence |
 | 3 | Cloud and AI ecosystem | Complete — owner-approved zero-cost-first decisions and operating model documented | Approved, costed cloud/provider choices |
-| 4 | Implementation architecture | Not started | Build-ready technical contracts and designs |
+| 4 | Implementation architecture | In progress — draft contracts on review branch | Owner-approved build-ready technical contracts and designs |
 | 5 | Application foundation | Not started | Working cloud-hosted application skeleton |
 | 6 | Agent orchestration | Not started | Safe, observable, approval-aware agent workflows |
 | 7 | Fashion-MNIST ML pipeline | Not started | Reproducible CPU baseline and compact CNN |
@@ -183,66 +183,38 @@ Depends on Phase 1 architecture and Phase 2 data verification. Main risks are ch
 
 ## Phase 4 — Implementation architecture design
 
-**State:** Next phase; Phase 3 decision gate is complete.
+**State:** In progress. Initial draft deliverables are committed on branch `docs/phase-4-implementation-architecture`; they are not yet owner-approved or merged.
 
 ### Objective
-Turn the logical Phase 1 architecture into build-ready module boundaries, schemas, interfaces, state transitions, and persistence contracts without prematurely implementing all application behavior.
+Turn the Phase 1 logical architecture and Phase 3 approved topology into build-ready module boundaries, schemas, interfaces, state transitions, and persistence contracts without prematurely implementing application behavior.
 
-### Scope and work packages
+### Draft deliverables created
+- [Implementation design](IMPLEMENTATION_DESIGN.md): repository layout, dependency direction, process boundaries, environment separation, transaction, failure, and security rules.
+- [API contracts](API_CONTRACTS.md): resource endpoints, request/response examples, pagination, error envelope, idempotency, and event shape.
+- [Relational schema and ERD](PHASE_4_DATABASE_SCHEMA.md): PostgreSQL entities, relationships, constraints, indexes, and Alembic migration policy.
+- [Worker contracts](WORKER_CONTRACTS.md): immutable run specification, dispatch/status/result/failure, cancellation, checkpoint, and artifact manifest.
+- [Agent/tool contracts](AGENT_TOOL_CONTRACTS.md): typed task/result envelopes, initial roles, allowlist, permission evaluation, provider adapter seam, and approval lifecycle.
+- [P0 traceability matrix](PHASE_4_TRACEABILITY.md): SRS requirement → component/contract → planned verification.
 
-#### 4.1 Component and repository structure
-- Define frontend, backend, shared contracts, ML pipeline, worker, tests, infrastructure/configuration, and documentation directories.
-- Define module responsibilities and allowed dependency direction.
-- Keep the first backend a modular monolith; isolate the ML worker behind a stable interface.
-- Define configuration and environment separation for development, preview, and demo.
-
-#### 4.2 API contract
-- Convert the initial API specification into concrete request/response schemas.
-- Define project, dataset, workflow, approval, task, event, run, metric, and artifact endpoints.
-- Specify pagination, filtering, error envelope, validation behavior, idempotency, and versioning.
-- Generate or maintain an OpenAPI contract and ensure implementation matches it.
-
-#### 4.3 Database design
-- Convert the logical model into an ERD and concrete relational schema.
-- Define primary/foreign keys, indexes, uniqueness, timestamps, status enums, and deletion/retention behavior.
-- Define migration and rollback conventions.
-- Ensure event/audit history and experiment records are not silently overwritten.
-
-#### 4.4 Worker and ML contracts
-- Define a versioned run specification containing dataset ID/version, split seed, preprocessing, model config, resource preference, and code revision.
-- Define worker submission, status, cancellation, retry, result, and failure contracts.
-- Define artifact metadata and upload/download interfaces.
-- Specify idempotency and checkpoint behavior for interrupted cloud sessions.
-
-#### 4.5 Agent and tool contracts
-- Define JSON-schema/Pydantic contracts for every initial agent task.
-- Define tool registry metadata, argument validation, output validation, permission scopes, timeouts, and audit fields.
-- Define approval states and transitions, including who can approve and what happens on rejection/timeout.
-- Agents must not approve their own proposed actions or bypass server-side authorization.
-
-#### 4.6 Architecture decisions
-- Record selected libraries, hosting assumptions, and trade-offs as ADRs.
-- Update architecture diagrams and traceability from SRS requirements to modules and tests.
-
-### Deliverables
-- Component/module design.
-- API/OpenAPI specification.
-- Database ERD and migration plan.
-- Worker/run-specification contract.
-- Agent/tool schema package and approval state diagram.
-- Updated architecture and decision records.
+### Remaining work packages
+1. Cross-check endpoint names, resource identifiers, status enums, and foreign-key relationships across all contract documents.
+2. Resolve open choices: repository packaging, manual worker dispatch boundary, project archival/deletion semantics, retention defaults, and authentication strategy before Phase 5.
+3. Update ADRs only after owner approval; preserve provider-neutral and zero-cost-first constraints.
+4. Add valid/invalid payload examples and ensure each P0 requirement has a testable acceptance condition.
+5. Review security, privacy, budget, ephemeral worker recovery, and artifact access boundaries.
+6. Obtain owner review of the complete design baseline.
 
 ### Acceptance criteria
-- Every P0 requirement maps to one or more components, API/data contracts, and tests.
-- Contracts are internally consistent and have example valid/invalid payloads.
-- No module requires unrestricted agent shell/network/filesystem access.
-- Worker interruption, retries, and artifact persistence have defined behavior.
-- Owner reviews the design baseline before broad application implementation.
+- Every P0 requirement maps to components, API/data/worker contracts, and tests.
+- Contracts are internally consistent and contain valid/invalid examples.
+- No agent has unrestricted shell/network/filesystem access or can self-approve.
+- Worker interruption, retries, idempotency, and artifact persistence have defined behavior.
+- The official test set is protected from training/model selection by the run contract.
+- API and database contracts agree on identifiers, statuses, timestamps, and ownership.
+- Owner approves the design baseline before broad application implementation.
 
 ### Dependencies and risks
-Requires Phase 3 provider and hosting decisions. Avoid designing to a vendor-specific API unless an adapter boundary and migration path are documented.
-
----
+Requires Phase 3 provider and hosting decisions. Keep vendor-specific adapters replaceable. Phase 4 is documentation/design only; external service provisioning and integration smoke tests remain Phase 5 work.
 
 ## Phase 5 — Application foundation
 
@@ -647,7 +619,7 @@ A phase may be marked complete only when:
 
 ## 5. Current next action
 
-Start **Phase 4 — Implementation architecture design**. Use the approved Phase 3 topology and constraints in [PHASE_3_ECOSYSTEM_RESEARCH.md](PHASE_3_ECOSYSTEM_RESEARCH.md), [CI_CD.md](CI_CD.md), [TECH_STACK.md](TECH_STACK.md), and [DEPLOYMENT.md](DEPLOYMENT.md). External service provisioning and integration smoke tests belong to Phase 5; paid resources still require separate explicit approval.
+Continue **Phase 4 — Implementation architecture design** by reviewing the draft contracts listed above, resolving cross-document inconsistencies and open decisions, and obtaining owner approval. Phase 5 implementation and external service smoke tests must wait for the approved design baseline; paid resources still require separate explicit approval.
 
 ## 6. Related source documents
 
