@@ -81,7 +81,6 @@ No application code, migrations, secrets, paid resources, external accounts, or 
 - [x] Add Supabase JWKS JWT verification for signature, issuer, audience, expiry, and subject; enforce the configured single-owner subject allowlist (PR #9; mocked-key tests pending CI).
 - [ ] Implement browser login/session transport and refresh behavior with the frontend; no localStorage or service-role key.
 - [ ] Implement responsive frontend shell and project CRUD.
-- [ ] Add responsive frontend and project CRUD.
 - [ ] Add frontend checks, dependency/security checks, and end-to-end integration tests.
 - [ ] Deploy a cost-approved preview and run smoke tests.
 
