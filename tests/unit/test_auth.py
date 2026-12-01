@@ -64,9 +64,7 @@ async def _assert_invalid_and_close(verifier: SupabaseJWTVerifier, token: str) -
 
 def test_valid_owner_token_is_verified_without_returning_token() -> None:
     token, jwks = _token_and_jwks()
-    transport = httpx.MockTransport(
-        lambda _: httpx.Response(200, json=jwks)
-    )
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, json=jwks))
     client = httpx.AsyncClient(transport=transport)
     verifier = SupabaseJWTVerifier(_settings(), client=client)
 
@@ -104,9 +102,7 @@ def test_wrong_issuer_is_rejected() -> None:
         headers={"kid": "test-key"},
     )
     client = httpx.AsyncClient(
-        transport=httpx.MockTransport(
-            lambda _: httpx.Response(200, json={"keys": [public_jwk]})
-        )
+        transport=httpx.MockTransport(lambda _: httpx.Response(200, json={"keys": [public_jwk]}))
     )
     verifier = SupabaseJWTVerifier(_settings(), client=client)
 
