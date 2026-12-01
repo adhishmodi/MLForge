@@ -75,8 +75,7 @@ def create_app() -> FastAPI:
     @app.exception_handler(RequestValidationError)
     async def validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
         details = [
-            {"location": list(error["loc"]), "type": error["type"]}
-            for error in exc.errors()
+            {"location": list(error["loc"]), "type": error["type"]} for error in exc.errors()
         ]
         return JSONResponse(
             status_code=422,
