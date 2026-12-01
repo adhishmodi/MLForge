@@ -20,6 +20,11 @@ class Settings(BaseSettings):
     app_env: Literal["development", "test", "production"] = "development"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
     api_v1_prefix: str = "/api/v1"
+    database_url: str | None = None
+    supabase_jwks_url: str | None = None
+    supabase_issuer: str | None = None
+    supabase_audience: str = "authenticated"
+    owner_subject: str | None = None
 
     @property
     def is_production(self) -> bool:
