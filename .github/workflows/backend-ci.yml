@@ -5,16 +5,20 @@ on:
     paths:
       - "src/**"
       - "tests/**"
+      - "migrations/**"
+      - "alembic.ini"
       - "pyproject.toml"
       - ".python-version"
       - ".github/workflows/backend-ci.yml"
   push:
     branches:
       - main
-      - feat/phase-5-app-foundation
+      - feat/phase-5-database-auth
     paths:
       - "src/**"
       - "tests/**"
+      - "migrations/**"
+      - "alembic.ini"
       - "pyproject.toml"
       - ".python-version"
       - ".github/workflows/backend-ci.yml"
@@ -30,7 +34,24 @@ concurrency:
 jobs:
   backend:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: mlforge_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d mlforge_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      MLFORGE_APP_ENV: test
+      MLFORGE_DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/mlforge_test
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -51,10 +72,19 @@ jobs:
         run: ruff format --check --diff src tests
 
       - name: Lint
-        run: ruff check src tests
+        run: ruff check src tests migrations
 
       - name: Static type check
         run: mypy src
 
-      - name: Run tests
+      - name: Upgrade disposable CI database
+        run: alembic upgrade head
+
+      - name: Verify model and migration parity
+        run: alembic check
+
+      - name: Verify reversible migration
+        run: alembic downgrade base && alembic upgrade head
+
+      - name: Run unit and PostgreSQL integration tests
         run: pytest -q

@@ -4,7 +4,7 @@
 
 MLForge is a cloud-first portfolio project that coordinates specialized AI agents and deterministic ML tooling to turn a dataset and an experiment goal into a reproducible machine-learning workflow: data validation, preprocessing, training, evaluation, comparison, and deployment preparation.
 
- > **Current status:** Phases 1–4 are complete. Phase 5 — Application Foundation — is in progress on PR #8. The initial cloud-first backend scaffold is being established; database, authentication, frontend, and deployment work remain pending.
+ > **Current status:** Phases 1–4 are complete. Phase 5 — Application Foundation — is in progress on PR #9. The backend scaffold, PostgreSQL schema/migrations, and Supabase JWT owner-authentication foundation are being implemented; frontend, project CRUD, and deployment work remain pending.
 
 ## Project goals
 - Orchestrate specialized agents through explicit, inspectable workflows.

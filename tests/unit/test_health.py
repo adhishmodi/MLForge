@@ -15,7 +15,7 @@ def test_versioned_readiness_endpoint(client: TestClient) -> None:
 
     assert response.status_code == 200
     assert response.json()["status"] == "ready"
-    assert response.json()["checks"]["application"] == "ready"
+    assert response.json()["checks"]["database"] == "ready"
 
 
 def test_request_id_is_returned(client: TestClient) -> None:

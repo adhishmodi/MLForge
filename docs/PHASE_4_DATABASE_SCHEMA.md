@@ -1,6 +1,6 @@
 # Phase 4 — Relational Database Schema
 
-**Status:** Final design baseline for owner review  
+**Status:** Owner-approved; implementation is tracked in Phase 5 PR #9  
 **Database:** PostgreSQL; Supabase Free is the approved Phase 3 development/demo direction, not provisioned here.  
 **Conventions:** UUID primary keys, UTC `timestamptz`, snake_case, explicit foreign keys.
 

@@ -19,8 +19,10 @@ Protect owner credentials, provider secrets, source code, workflow metadata, art
 ## 3. Required controls
 
 ### Identity and access
-- Use a supported authentication mechanism before public deployment.
-- Enforce resource ownership and authorization server-side.
+- Supabase Auth JWTs are verified server-side using the configured JWKS, issuer, audience, expiry, and subject.
+- The initial release authorizes only the configured `MLFORGE_OWNER_SUBJECT`; a valid token for any other subject is forbidden.
+- Never accept browser-supplied owner IDs as proof of ownership; enforce resource ownership server-side through database relationships.
+- No app-managed passwords, open registration, or browser-exposed Supabase service-role key.
 - Use least-privilege GitHub and cloud permissions.
 - Separate owner actions from agent/service identities.
 

@@ -1,6 +1,6 @@
 # Phase 4 — API Contracts
 
-**Status:** Final design baseline for owner review  
+**Status:** Owner-approved; implementation is tracked in Phase 5 PR #9  
 **Base path:** `/api/v1` (health endpoints are root-level)  
 **Transport:** HTTPS + JSON; UTC ISO-8601 timestamps; UUID resource IDs.
 

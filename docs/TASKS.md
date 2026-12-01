@@ -1,6 +1,6 @@
 # Project Roadmap and Tasks
 
-**Status:** Phases 1–4 complete; Phase 5 Application Foundation is in progress on PR #8. See [Phase 4 final decisions](PHASE_4_FINAL_DECISIONS.md) and [Phase 5 setup](PHASE_5_SETUP.md).
+**Status:** Phases 1–4 complete; Phase 5 Application Foundation is in progress on PR #9. See [Phase 4 final decisions](PHASE_4_FINAL_DECISIONS.md) and [Phase 5 setup](PHASE_5_SETUP.md).
 
 The detailed scope, deliverables, dependencies, and acceptance gates for every phase are maintained in [DETAILED_PHASES.md](DETAILED_PHASES.md). This file is the concise execution checklist; do not treat a checkbox as complete without evidence.
 
@@ -71,15 +71,17 @@ No application code, migrations, secrets, paid resources, external accounts, or 
 
 ## Phase 5 — Application foundation
 
-**Status:** In progress on PR #8. Only the initial cloud development and backend foundation slice is in this PR; database, authentication, frontend, and deployment work remain open.
+**Status:** In progress on PR #9. PR #8 established the backend scaffold; PR #9 implements PostgreSQL persistence and Supabase JWT owner authorization. Frontend, project CRUD, and deployment work remain open.
 
 - [x] Establish the initial cloud-friendly Python backend structure, pinned direct dependencies, Codespaces Dev Container, and placeholder-only environment template (PR #8; transitive lockfile strategy explicitly deferred).
 - [x] Add FastAPI application factory, typed settings, process health/readiness endpoints, request correlation, structured logging, and safe error responses.
-- [x] Add starter backend unit tests and GitHub Actions formatting, lint, type-check, and test workflow (execution evidence pending CI).
-- [ ] Implement database connectivity and initial migrations.
-- [ ] Implement owner authentication, sessions, and server-side authorization.
+- [x] Add starter backend unit tests and GitHub Actions formatting, lint, type-check, and test workflow (PR #8 backend CI passed in run #11).
+- [x] Add the complete Phase 4 SQLAlchemy schema and reversible Alembic initial migration (PR #9; backend CI run #42 passed).
+- [x] Add async PostgreSQL session management and dependency wiring; readiness checks database connectivity (PR #9; CI validation pending).
+- [x] Add Supabase JWKS JWT verification for signature, issuer, audience, expiry, and subject; enforce the configured single-owner subject allowlist (PR #9; mocked-key tests passed in backend CI run #42).
+- [ ] Implement browser login/session transport and refresh behavior with the frontend; no localStorage or service-role key.
 - [ ] Implement responsive frontend shell and project CRUD.
-- [ ] Add frontend checks, dependency/security checks, and integration tests.
+- [ ] Add frontend checks, dependency/security checks, and end-to-end integration tests.
 - [ ] Deploy a cost-approved preview and run smoke tests.
 
 ## Phase 6 — Agent orchestration
