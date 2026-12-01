@@ -2,7 +2,7 @@
 
 **Document type:** Execution roadmap  
 **Status:** Planning baseline; future-phase choices remain subject to verification and owner approval  
-**Current milestone:** Phase 4 complete and merged through PR #6; Phase 5 application foundation is next  
+**Current milestone:** Phase 5 application foundation in progress on PR #8; Phases 0–4 are complete  
 **Project constraints:** Cloud-only development and execution; Fashion-MNIST; CPU-capable baseline; optional GPU only; no manual Google Drive dataset upload; ₹500/month maximum paid-spend target; GitHub is the source of truth; no unapproved merges, public releases, or paid-resource provisioning.
 
 This document expands the checklist in [TASKS.md](TASKS.md) into actionable work packages, deliverables, dependencies, and acceptance gates. It does not silently approve a technology vendor, incur spending, or authorize deployment. Existing requirements and architecture documents remain authoritative where they are more specific.
@@ -29,7 +29,7 @@ This document expands the checklist in [TASKS.md](TASKS.md) into actionable work
 | 2 | Dataset verification | Complete | Fashion-MNIST source and cloud validation evidence |
 | 3 | Cloud and AI ecosystem | Complete — owner-approved zero-cost-first decisions and operating model documented | Approved, costed cloud/provider choices |
 | 4 | Implementation architecture | Complete — owner-approved design merged through PR #6 | Build-ready technical contracts and designs |
-| 5 | Application foundation | Not started | Working cloud-hosted application skeleton |
+| 5 | Application foundation | In progress — initial backend scaffold on PR #8; database/auth/frontend/deployment remain | Working cloud-hosted application skeleton |
 | 6 | Agent orchestration | Not started | Safe, observable, approval-aware agent workflows |
 | 7 | Fashion-MNIST ML pipeline | Not started | Reproducible CPU baseline and compact CNN |
 | 8 | MLOps and results | Not started | Persisted, comparable experiments and artifacts |
@@ -222,7 +222,7 @@ Phase 4 was documentation/design only. No application tests, database migrations
 
 ## Phase 5 — Application foundation
 
-**State:** Not started.
+**State:** In progress — PR #8 establishes the cloud development environment and initial FastAPI backend scaffold. Remaining Phase 5 work packages are not complete.
 
 ### Objective
 Build the smallest secure, deployable application foundation that supports project creation, authentication, workflow visibility, persistence, and CI, without yet claiming the complete agentic ML workflow.
@@ -230,10 +230,11 @@ Build the smallest secure, deployable application foundation that supports proje
 ### Scope and work packages
 
 #### 5.1 Repository and developer experience
-- Establish the approved project directory structure and pinned dependency management.
-- Add documented cloud setup steps for Codespaces/approved cloud IDE.
-- Add safe environment templates containing placeholders only.
-- Add formatting, lint, type/static checks, and test commands.
+- [PR #8] Establish the initial `src/mlforge` backend structure, Python 3.11 Codespaces Dev Container, pinned direct Python dependencies, `.env.example`, `.gitignore`, and editor configuration. A transitive dependency lockfile remains a follow-up; do not describe this direct pinning as a complete lock.
+- [PR #8] Document Codespaces setup and backend run/check commands in [PHASE_5_SETUP.md](PHASE_5_SETUP.md).
+- [PR #8] Add typed application settings, FastAPI app factory, process liveness/readiness endpoints, request ID middleware, structured JSON logging, and sanitized error responses.
+- [PR #8] Add backend unit tests and GitHub Actions formatting, lint, type-check, and test workflow.
+- Remaining: add DB connectivity/migrations, Supabase JWT auth and owner authorization, frontend, project CRUD, security/dependency checks, integration tests, and approved preview deployment.
 
 #### 5.2 Backend foundation
 - Create application entry point, configuration loading, dependency wiring, and modular routing.
