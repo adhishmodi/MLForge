@@ -1,6 +1,6 @@
 # Phase 4 — Final Architecture Decisions
 
-**Status:** Proposed for owner confirmation; design contracts are internally aligned to these choices.  
+**Status:** Owner-approved; merged to `main` through [PR #6](https://github.com/adhishmodi/MLForge/pull/6) on 2026-12-01.  
 **Scope:** Documentation decision record only. No implementation, provisioning, billing, or deployment authorization.
 
 ## Decisions
@@ -34,4 +34,4 @@ A dispatch creates an immutable spec and one-attempt credential with a 15-minute
 
 ## Phase 5 implementation gate
 
-Before coding, owner must confirm these decisions and Phase 4 contracts. Supabase Auth behavior and current free-tier quotas must be rechecked against official provider documentation before provisioning. This record does not authorize account creation, paid billing, external resources, or production release.
+These decisions and Phase 4 contracts were confirmed by the owner through the merge of PR #6. Phase 5 implementation must follow them unless a reviewed ADR changes the baseline. Supabase Auth behavior and current free-tier quotas must be rechecked against official provider documentation before provisioning. This record does not authorize account creation, paid billing, external resources, or production release.
