@@ -2,7 +2,7 @@
 
 import asyncio
 import time
-from typing import Any
+from typing import Annotated, Any
 
 import httpx
 import jwt
@@ -101,7 +101,7 @@ class SupabaseJWTVerifier:
 
 async def get_current_owner(
     request: Request,
-    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme)],
 ) -> str:
     """Authenticate a bearer token and enforce the configured owner subject."""
     if credentials is None or credentials.scheme.lower() != "bearer":
