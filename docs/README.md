@@ -24,7 +24,7 @@ This directory is the project’s documentation source of truth. Requirements an
 | [DETAILED_PHASES.md](DETAILED_PHASES.md) | Full objectives, work packages, deliverables, dependencies, and acceptance gates for Phases 0–10 |
 | [PHASE_3_ECOSYSTEM_RESEARCH.md](PHASE_3_ECOSYSTEM_RESEARCH.md) | Owner-approved cloud topology, dated quotas, cost model, fallbacks, and Phase 3 acceptance evidence |
 | [IMPLEMENTATION_DESIGN.md](IMPLEMENTATION_DESIGN.md) | Phase 4 component boundaries, dependency direction, runtime and failure design |
-| [API_CONTRACTS.md](API_CONTRACTS.md) | Phase 4 endpoint and request/response contract draft |
+| [API_CONTRACTS.md](API_CONTRACTS.md) | Finalized Phase 4 endpoint and request/response contracts |
 | [PHASE_4_DATABASE_SCHEMA.md](PHASE_4_DATABASE_SCHEMA.md) | Phase 4 relational schema, ERD, indexes, constraints, and migration policy |
 | [WORKER_CONTRACTS.md](WORKER_CONTRACTS.md) | Versioned ML run, dispatch, status, result, failure, and artifact contracts |
 | [AGENT_TOOL_CONTRACTS.md](AGENT_TOOL_CONTRACTS.md) | Agent envelopes, allowlisted tools, permission and approval rules |
