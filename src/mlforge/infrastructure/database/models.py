@@ -50,13 +50,18 @@ class Project(TimestampMixin, Base):
     __tablename__ = "projects"
     __table_args__ = (
         CheckConstraint("char_length(trim(name)) BETWEEN 1 AND 120", name="ck_projects_name"),
-        CheckConstraint("description IS NULL OR char_length(description) <= 2000", name="ck_projects_description"),
+        CheckConstraint(
+            "description IS NULL OR char_length(description) <= 2000",
+            name="ck_projects_description",
+        ),
         CheckConstraint("status IN ('active', 'archived')", name="ck_projects_status"),
         Index("ix_projects_owner_updated", "owner_id", text("updated_at DESC")),
     )
 
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True)
-    owner_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), nullable=False)
+    owner_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="RESTRICT"), nullable=False
+    )
     name: Mapped[str] = mapped_column(String(120), nullable=False)
     description: Mapped[str | None] = mapped_column(String(2000))
     status: Mapped[str] = mapped_column(String(16), nullable=False, server_default="active")
@@ -79,11 +84,15 @@ class Dataset(Base):
 class DatasetRevision(Base):
     __tablename__ = "dataset_revisions"
     __table_args__ = (
-        UniqueConstraint("dataset_id", "source_revision", "registry_version", name="uq_dataset_revision_source"),
+        UniqueConstraint(
+            "dataset_id", "source_revision", "registry_version", name="uq_dataset_revision_source"
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True)
-    dataset_id: Mapped[UUID] = mapped_column(ForeignKey("datasets.id", ondelete="RESTRICT"), nullable=False)
+    dataset_id: Mapped[UUID] = mapped_column(
+        ForeignKey("datasets.id", ondelete="RESTRICT"), nullable=False
+    )
     source_revision: Mapped[str] = mapped_column(String(255), nullable=False)
     registry_version: Mapped[str] = mapped_column(String(64), nullable=False)
     source_uri: Mapped[str] = mapped_column(Text, nullable=False)
@@ -107,7 +116,9 @@ class Workflow(TimestampMixin, Base):
     )
 
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True)
-    project_id: Mapped[UUID] = mapped_column(ForeignKey("projects.id", ondelete="RESTRICT"), nullable=False)
+    project_id: Mapped[UUID] = mapped_column(
+        ForeignKey("projects.id", ondelete="RESTRICT"), nullable=False
+    )
     objective: Mapped[str] = mapped_column(Text, nullable=False)
     status: Mapped[str] = mapped_column(String(32), nullable=False)
     idempotency_key: Mapped[str] = mapped_column(String(255), nullable=False)
@@ -129,7 +140,9 @@ class WorkflowStep(Base):
     )
 
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True)
-    workflow_id: Mapped[UUID] = mapped_column(ForeignKey("workflows.id", ondelete="RESTRICT"), nullable=False)
+    workflow_id: Mapped[UUID] = mapped_column(
+        ForeignKey("workflows.id", ondelete="RESTRICT"), nullable=False
+    )
     step_key: Mapped[str] = mapped_column(String(120), nullable=False)
     ordinal: Mapped[int] = mapped_column(Integer, nullable=False)
     agent_role: Mapped[str] = mapped_column(String(80), nullable=False)
@@ -153,7 +166,9 @@ class WorkflowEvent(Base):
 
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True)
     workflow_id: Mapped[UUID] = mapped_column(ForeignKey("workflows.id", ondelete="RESTRICT"), nullable=False)
-    step_id: Mapped[UUID | None] = mapped_column(ForeignKey("workflow_steps.id", ondelete="RESTRICT"))
+    step_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("workflow_steps.id", ondelete="RESTRICT")
+    )
     sequence: Mapped[int] = mapped_column(BigInteger, nullable=False)
     event_type: Mapped[str] = mapped_column(String(120), nullable=False)
     actor_type: Mapped[str] = mapped_column(String(40), nullable=False)
@@ -203,7 +218,9 @@ class Experiment(TimestampMixin, Base):
             "status IN ('queued','running','succeeded','failed','cancelled')",
             name="ck_experiments_status",
         ),
-        CheckConstraint("seed IS NULL OR seed BETWEEN 0 AND 2147483647", name="ck_experiments_seed"),
+        CheckConstraint(
+            "seed IS NULL OR seed BETWEEN 0 AND 2147483647", name="ck_experiments_seed"
+        ),
         Index("ix_experiments_project_created", "project_id", text("created_at DESC")),
         Index("ix_experiments_workflow", "workflow_id"),
     )
@@ -235,7 +252,9 @@ class ExperimentAttempt(Base):
     )
 
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True)
-    experiment_id: Mapped[UUID] = mapped_column(ForeignKey("experiments.id", ondelete="RESTRICT"), nullable=False)
+    experiment_id: Mapped[UUID] = mapped_column(
+        ForeignKey("experiments.id", ondelete="RESTRICT"), nullable=False
+    )
     attempt_number: Mapped[int] = mapped_column(Integer, nullable=False)
     status: Mapped[str] = mapped_column(String(24), nullable=False)
     worker_ref: Mapped[str | None] = mapped_column(String(255))
@@ -255,7 +274,11 @@ class Metric(Base):
         CheckConstraint("evaluation_revision > 0", name="ck_metrics_revision"),
         CheckConstraint("split IN ('validation','test')", name="ck_metrics_split"),
         UniqueConstraint(
-            "experiment_id", "evaluation_revision", "split", "metric_name", "class_label",
+            "experiment_id",
+            "evaluation_revision",
+            "split",
+            "metric_name",
+            "class_label",
             name="uq_metrics_evaluation_key",
         ),
     )
@@ -292,7 +315,9 @@ class Artifact(Base):
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
     retain_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
-    pinned_by_owner: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
+    pinned_by_owner: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default=text("false")
+    )
 
 
 class AgentInvocation(Base):
@@ -300,7 +325,9 @@ class AgentInvocation(Base):
 
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True)
     workflow_id: Mapped[UUID] = mapped_column(ForeignKey("workflows.id", ondelete="RESTRICT"), nullable=False)
-    step_id: Mapped[UUID | None] = mapped_column(ForeignKey("workflow_steps.id", ondelete="RESTRICT"))
+    step_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("workflow_steps.id", ondelete="RESTRICT")
+    )
     role: Mapped[str] = mapped_column(String(80), nullable=False)
     provider: Mapped[str | None] = mapped_column(String(80))
     model: Mapped[str | None] = mapped_column(String(120))
@@ -316,12 +343,12 @@ class AgentInvocation(Base):
 
 class UsageRecord(Base):
     __tablename__ = "usage_records"
-    __table_args__ = (
-        CheckConstraint("estimated_cost >= 0", name="ck_usage_estimated_cost"),
-    )
+    __table_args__ = (CheckConstraint("estimated_cost >= 0", name="ck_usage_estimated_cost"),)
 
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True)
-    workflow_id: Mapped[UUID | None] = mapped_column(ForeignKey("workflows.id", ondelete="RESTRICT"))
+    workflow_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("workflows.id", ondelete="RESTRICT")
+    )
     service: Mapped[str] = mapped_column(String(120), nullable=False)
     provider: Mapped[str | None] = mapped_column(String(80))
     quantity: Mapped[Decimal] = mapped_column(Numeric(24, 12), nullable=False)
