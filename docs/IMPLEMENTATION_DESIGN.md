@@ -1,135 +1,105 @@
 # Phase 4 — Implementation Architecture Design
 
-**Status:** Draft for owner review  
+**Status:** Final design baseline for owner review  
 **Baseline:** Phase 1 logical architecture + Phase 3 approved zero-cost-first topology  
-**Scope:** Build-ready design only; no application code, cloud provisioning, secrets, paid resources, or deployment.
+**Scope:** Design only. No application code, cloud provisioning, secrets, paid resources, or deployment.
 
-## 1. Design decisions
+## 1. Accepted architecture decisions
 
-1. Begin with a **modular monolith**: one FastAPI application, one PostgreSQL database, and a separately invokable worker package.
-2. Keep the worker transport replaceable. Phase 5 may invoke the worker synchronously in a development/test process; Colab integration is a manually initiated adapter, not a permanent queue.
-3. Use PostgreSQL as the source of truth for workflow state, approvals, run metadata, events, and artifact metadata. Object storage holds binary artifacts.
-4. Use UUID identifiers, UTC timestamps, versioned JSON contracts, and append-only workflow events.
-5. Generate OpenAPI from FastAPI/Pydantic models and test it against the API contract examples.
-6. Runtime LLM access remains disabled. Agent contracts and a provider-neutral adapter seam are specified, but no provider SDK or key is required in Phase 5.
-7. Keep all required paths CPU-compatible. No GPU-specific interface is required in the first implementation.
+1. **Modular monolith:** one FastAPI API process, one PostgreSQL metadata database, one React web client, and a separately invokable Python worker.
+2. **Repository layout:** one backend Python distribution rooted at `src/mlforge`; frontend remains isolated in `apps/web`. Do not create a second `packages/python` copy of backend modules or duplicate contract definitions.
+3. **Canonical contracts:** Python domain/application types and Pydantic boundary schemas are authoritative. Generate OpenAPI and JSON Schema from these models; examples in docs are contract fixtures.
+4. **Authentication:** Supabase Auth issues user JWTs. FastAPI validates signature, issuer, audience, expiry, and subject using the project's configured Supabase JWKS. The first release is single-owner: only the configured `MLFORGE_OWNER_SUBJECT` is authorized. No passwords or Supabase service-role key are stored in the app database or browser.
+5. **Database:** PostgreSQL is authoritative for users, projects, datasets/revisions, workflows, approvals, experiments/attempts, events, metrics, artifacts metadata, and usage records. R2 holds private binary artifacts.
+6. **Worker dispatch:** manual/on-demand only. The API prepares a versioned run package and short-lived, single-attempt worker credential; the owner launches the worker in Colab. No durable queue, scheduler, or always-on Colab assumption exists.
+7. **Runtime AI:** disabled. Provider-neutral interface only; deterministic services own data validation, training, metrics, and persistence.
+8. **Execution:** CPU required; GPU optional. Worker filesystems are disposable; source data is re-downloaded and verified, while durable artifacts are written to private object storage.
+9. **Retention:** project/workflow/experiment metadata and audit events are retained while the owner account exists; no automatic metadata purge in the first release. Unpinned artifacts default to 90 days. Owner-pinned artifacts are retained until explicitly unpinned/deleted. Operational logs default to 30 days and must be redacted. Phase 8 must implement and test cleanup before enabling it.
+10. **Project lifecycle:** archive is reversible soft-delete; archived projects are read-only and hidden from default lists. Physical deletion is not part of the first release.
 
-## 2. Proposed repository layout
+## 2. Repository layout
 
 ```text
 /
 ├── apps/
-│   ├── api/                 # FastAPI composition root, routers, dependencies
-│   └── web/                 # React + TypeScript + Vite client
-├── packages/
-│   ├── contracts/           # Shared JSON Schema/Pydantic contract definitions
-│   └── python/              # Reusable Python domain/application modules
-├── mlforge/
-│   ├── domain/              # Entities, enums, invariants; no framework imports
-│   ├── application/         # Use cases and ports/interfaces
-│   ├── infrastructure/      # SQLAlchemy, object storage, provider adapters
-│   ├── api/                 # HTTP routers and request/response mapping
-│   ├── orchestration/       # Workflow coordinator and transition policy
-│   ├── agents/              # Agent roles, schemas, provider-neutral interface
-│   ├── tools/               # Validated allowlisted deterministic tools
-│   └── worker/              # Run-spec validation and ML execution entrypoint
+│   └── web/                 # React + TypeScript + Vite
+├── src/
+│   └── mlforge/
+│       ├── domain/          # Entities, enums, invariants; framework-free
+│       ├── application/     # Use cases and ports/interfaces
+│       ├── infrastructure/ # SQLAlchemy, R2, Supabase JWT adapters
+│       ├── api/             # FastAPI routers and HTTP mapping
+│       ├── orchestration/   # Workflow transitions, approvals, idempotency
+│       ├── agents/          # Typed roles and provider-neutral interface
+│       ├── tools/           # Validated deterministic allowlisted tools
+│       └── worker/          # Run-spec validation and ML execution
 ├── migrations/              # Alembic migrations
-├── tests/
-│   ├── unit/
-│   ├── contract/
-│   ├── integration/
-│   └── fixtures/
+├── tests/{unit,contract,integration,fixtures}/
 ├── docs/
-├── scripts/                 # Safe maintenance/verification commands
 ├── .github/workflows/
-├── pyproject.toml
-├── package.json             # Root workspace only if required; otherwise apps/web
+├── pyproject.toml            # Backend package/dependencies
 └── README.md
 ```
 
-The final choice between a Python workspace and a single backend package can be made in Phase 5 when dependency tooling is pinned. Do not create duplicate copies of schemas: the Python models are canonical and JSON Schema/OpenAPI artifacts are generated or contract-tested from them.
+No root JavaScript workspace is needed unless the frontend later requires one. Do not duplicate schemas across packages.
 
 ## 3. Dependency direction
 
-Allowed dependency direction:
-
 ```text
-API / UI adapters
-      ↓
-Application use cases
-      ↓
-Domain model
+HTTP / UI / worker adapters
+          ↓
+Application use cases and ports
+          ↓
+Framework-free domain model
 ```
 
-Infrastructure implements application ports and may depend on domain/application abstractions. Domain code must not import FastAPI, SQLAlchemy, Pydantic settings, cloud SDKs, agent SDKs, or UI modules.
+Infrastructure implements application ports. Domain code must not import FastAPI, SQLAlchemy, Pydantic settings, cloud SDKs, provider SDKs, or UI modules. API routers authenticate, validate, call use cases, and serialize responses; they contain no ML logic. Agents propose and interpret; they do not directly mutate authoritative state. The worker owns deterministic dataset loading, preprocessing, training, evaluation, and artifact production.
 
-- API routers authenticate, validate, call use cases, and serialize responses; they contain no ML logic.
-- Orchestration owns workflow transitions, scheduling decisions, approvals, and idempotency.
-- Agents return proposals and interpretations; they never directly mutate authoritative state.
-- Tools validate arguments and permission context before invoking deterministic application services.
-- Worker code owns dataset loading, preprocessing, training, evaluation, and artifact production.
-- Persistence adapters own SQL and transaction boundaries.
-- Artifact adapters own object upload/download and checksum verification.
-- Frontend communicates only through versioned HTTP contracts; it does not access the database or object store directly.
+## 4. Runtime topology and manual worker lifecycle
 
-## 4. Runtime topology and process boundaries
+**Control plane:** browser → Vercel static frontend → FastAPI preview → application services → Supabase PostgreSQL.
 
-**Control plane:** Web client → FastAPI → application services/orchestrator → PostgreSQL.
+**Execution plane:** owner requests a run package → API validates workflow/approval/budget and creates an attempt → owner launches the pinned worker entrypoint in Colab → worker downloads the immutable run specification and dataset → worker executes on CPU (GPU optional) → artifacts go to private R2 → result manifest is submitted and verified → API finalizes the attempt and workflow.
 
-**Execution plane:** validated run request → worker adapter → isolated worker process/runtime → private object storage → persisted run result.
+The worker package is not an always-on API. No training runs inside an HTTP request. A queued attempt remains queued until the owner starts it. Lost Colab sessions become interrupted after the configured heartbeat timeout; retry creates a new attempt. No distributed queue is included in Phase 5–7.
 
-The API must not hold a request open during training. Workflow creation returns a resource identifier promptly. The first release may expose manual worker dispatch/run status; a durable queue is deferred until a measured need exists. Colab is not an always-on worker or scheduler.
+## 5. Environments and configuration
 
-## 5. Configuration and environments
-
-Configuration is loaded once at process startup and validated. Secrets are injected by the hosting environment and never committed.
-
-| Environment | Purpose | Data/services |
+| Environment | Purpose | Rules |
 |---|---|---|
-| test | Unit/contract/integration tests | SQLite or disposable PostgreSQL fixture; fake object store/provider |
-| development | Codespaces development | Non-production Supabase project when provisioned; mock AI provider |
-| preview | PR/branch validation | Isolated preview credentials/data; no paid features |
-| demo | Owner-approved portfolio demo | Restricted credentials, budget limits, explicit artifact access |
+| test | Unit/contract/integration | Fake auth/object store/provider; disposable DB |
+| development | Codespaces | Non-production Supabase project; secrets injected, not committed |
+| preview | PR/branch validation | Isolated credentials/data; no paid features by default |
+| demo | Owner-approved portfolio demo | Single-owner allowlist, restricted artifact access, budget guard |
 
-Use a typed settings object with explicit required/optional fields. Fail startup when a required secret is absent; do not silently fall back to production credentials or paid services. Keep `.env.example` placeholders only.
+Typed settings validate at startup. Missing required secrets fail closed. `.env.example` contains placeholders only. Never fall back to production credentials.
 
-## 6. Transaction and consistency rules
+## 6. Consistency, retries, and failure
 
-- A workflow state change and its corresponding event are committed in the same database transaction.
-- Approval is bound to an immutable action payload hash and expires; changing the action invalidates the approval.
-- A worker result is accepted only for the current attempt and matching run-spec hash.
-- Artifact metadata is committed only after object upload and checksum verification succeed; orphaned objects are cleaned by a later reconciliation task.
-- Metrics are immutable once an evaluation result is finalized. Corrections create a new evaluation revision.
-- External calls occur outside long database transactions. Use an outbox or persisted dispatch intent if asynchronous dispatch is introduced.
+- A workflow state change and its append-only event commit in one database transaction.
+- Approval binds to action type and canonical payload SHA-256; it is one-time, expires, and is consumed atomically with the action.
+- Idempotency is scoped by owner/resource and key; same key/same normalized payload replays the original response, same key/different payload returns 409.
+- Each retry creates a new attempt; old attempts, logs, and results are immutable.
+- Worker result acceptance requires matching experiment/run ID, active attempt ID, spec hash, finite required metrics, and verified artifact checksums.
+- Retry only bounded transient failures. Validation, authorization, checksum, unsupported configuration, and budget failures are not automatically retried.
+- Cancellation is cooperative at dataset, epoch, evaluation, and artifact-publication boundaries.
+- External calls occur outside long DB transactions. No outbox is required until asynchronous dispatch is introduced.
 
-## 7. Failure, retry, and cancellation
+## 7. Security boundaries
 
-- API request retries are safe only for operations with an idempotency key or naturally idempotent semantics.
-- Worker attempts have unique IDs. Retrying creates a new attempt; it never overwrites prior logs/results.
-- Retry only transient categories (timeouts, temporary provider/storage failures), with bounded exponential backoff and jitter.
-- Do not retry validation, authorization, unsupported configuration, checksum mismatch, or budget-block failures automatically.
-- Cancellation is cooperative: mark cancellation requested, let the worker stop at safe checkpoints, then persist cancelled/interrupted status.
-- On lost worker heartbeat/session, mark attempt interrupted after a configured timeout; the user may explicitly retry.
-- A failed artifact upload prevents a run from being marked succeeded.
-
-## 8. Security boundaries
-
-- No unrestricted agent shell, filesystem, or network tools.
-- Worker input is a validated, versioned run specification; never accept arbitrary Python code from an agent.
-- Enforce project ownership and action permissions server-side.
-- Redact credentials, authorization headers, and sensitive prompt fields from logs.
-- Artifact URLs are short-lived and generated only after authorization.
-- Dataset archives are checksum-verified and extracted with path traversal and decompression-size protections.
+- No agent shell, arbitrary Python, unrestricted HTTP, arbitrary SQL, or raw filesystem tool.
+- Worker accepts only a validated immutable run spec; no user/agent-supplied executable code.
+- Every resource access is owner-scoped server-side; single-owner subject allowlist is enforced after JWT validation.
+- Worker credentials are scoped to one attempt, expire quickly, and cannot call owner/admin endpoints.
+- R2 buckets remain private; downloads use short-lived authorized URLs.
+- Dataset extraction enforces checksum, path traversal, and decompression-size protections.
+- Redact tokens, prompts, environment variables, and private object keys from logs.
 - No credentials, dataset archives, checkpoints, or model weights in Git.
 
-## 9. Requirement traceability approach
+## 8. Requirement traceability and implementation gate
 
-Maintain a traceability matrix mapping every P0 SRS requirement to: owning module, endpoint/event/schema, and at least one test. The initial mapping is in [PHASE_4_TRACEABILITY.md](PHASE_4_TRACEABILITY.md). Phase 5 implementation tasks must reference these IDs.
+The final mapping is in [PHASE_4_TRACEABILITY.md](PHASE_4_TRACEABILITY.md). Phase 5 implementation tasks must reference requirement IDs, contract versions, and test names. This design is not evidence that implementation tests have passed.
 
-## 10. Decisions still requiring owner confirmation
+## 9. Deferred items
 
-- Confirm the proposed repository/package layout and dependency direction.
-- Confirm the API resource names and database entity model.
-- Confirm that the first worker dispatch is manual/on-demand, with durable queueing deferred.
-- Confirm retention defaults and whether soft-delete is needed for projects.
-- Confirm the authentication mechanism before Phase 5; this document intentionally does not invent an identity provider.
+Durable queue/scheduler, multi-user roles, account deletion, runtime LLM provider, vector database, microservices, public inference serving, and GPU-specific paths are deferred. Revisit only with measured need and a reviewed ADR.
