@@ -23,6 +23,7 @@ This directory is the project’s documentation source of truth. Requirements an
 | [datasets/VERIFICATION_REPORT.md](datasets/VERIFICATION_REPORT.md) | Actual cloud download and validation evidence |
 | [DETAILED_PHASES.md](DETAILED_PHASES.md) | Full objectives, work packages, deliverables, dependencies, and acceptance gates for Phases 0–10 |
 | [PHASE_5_SETUP.md](PHASE_5_SETUP.md) | Cloud-only Codespaces setup and backend development commands for Phase 5 |
+| [PHASE_5_DATABASE_AUTH.md](PHASE_5_DATABASE_AUTH.md) | PostgreSQL schema/migrations, database configuration, and Supabase JWT owner-auth setup |
 | [PHASE_3_ECOSYSTEM_RESEARCH.md](PHASE_3_ECOSYSTEM_RESEARCH.md) | Owner-approved cloud topology, dated quotas, cost model, fallbacks, and Phase 3 acceptance evidence |
 | [IMPLEMENTATION_DESIGN.md](IMPLEMENTATION_DESIGN.md) | Phase 4 component boundaries, dependency direction, runtime and failure design |
 | [API_CONTRACTS.md](API_CONTRACTS.md) | Finalized Phase 4 endpoint and request/response contracts |
