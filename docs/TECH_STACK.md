@@ -1,12 +1,12 @@
 # Technology Stack
 
-**Status:** Phase 3 platform direction approved; Phase 4 architecture choices proposed for owner confirmation. Recheck provider terms and quotas before provisioning.
+**Status:** Phase 3 platform direction and Phase 4 architecture are owner-approved. Phase 5 implementation is in progress; recheck provider terms and quotas before provisioning.
 
 ## 1. Selected implementation stack
 
 | Layer | Direction | Notes |
 |---|---|---|
-| Language | Python 3.11+ | Pin exact minor and lock dependencies in Phase 5 |
+| Language | Python 3.11 | Initial backend runtime and direct dependency pins are established in PR #8; transitive lockfile strategy remains open |
 | Backend | FastAPI + Pydantic | Pydantic contracts are canonical; OpenAPI generated |
 | Backend package | Single `src/mlforge` package | Domain/application/infrastructure/API/worker modules |
 | Frontend | React + TypeScript + Vite in `apps/web` | Communicates only through versioned API |
