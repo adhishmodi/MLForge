@@ -75,10 +75,10 @@ No application code, migrations, secrets, paid resources, external accounts, or 
 
 - [x] Establish the initial cloud-friendly Python backend structure, pinned direct dependencies, Codespaces Dev Container, and placeholder-only environment template (PR #8; transitive lockfile strategy explicitly deferred).
 - [x] Add FastAPI application factory, typed settings, process health/readiness endpoints, request correlation, structured logging, and safe error responses.
-- [x] Add starter backend unit tests and GitHub Actions formatting, lint, type-check, and test workflow (execution evidence pending CI).
-- [x] Add the complete Phase 4 SQLAlchemy schema and reversible Alembic initial migration (PR #9; CI validation pending).
+- [x] Add starter backend unit tests and GitHub Actions formatting, lint, type-check, and test workflow (PR #8 backend CI passed in run #11).
+- [x] Add the complete Phase 4 SQLAlchemy schema and reversible Alembic initial migration (PR #9; backend CI run #42 passed).
 - [x] Add async PostgreSQL session management and dependency wiring; readiness checks database connectivity (PR #9; CI validation pending).
-- [x] Add Supabase JWKS JWT verification for signature, issuer, audience, expiry, and subject; enforce the configured single-owner subject allowlist (PR #9; mocked-key tests pending CI).
+- [x] Add Supabase JWKS JWT verification for signature, issuer, audience, expiry, and subject; enforce the configured single-owner subject allowlist (PR #9; mocked-key tests passed in backend CI run #42).
 - [ ] Implement browser login/session transport and refresh behavior with the frontend; no localStorage or service-role key.
 - [ ] Implement responsive frontend shell and project CRUD.
 - [ ] Add frontend checks, dependency/security checks, and end-to-end integration tests.
