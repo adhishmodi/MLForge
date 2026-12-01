@@ -8,11 +8,12 @@ from typing import Any
 import httpx
 import jwt
 import pytest
-from fastapi import HTTPException
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.testclient import TestClient
 from cryptography.hazmat.primitives.asymmetric import rsa
 
 from mlforge.config import Settings
-from mlforge.infrastructure.auth.jwt import SupabaseJWTVerifier
+from mlforge.infrastructure.auth.jwt import SupabaseJWTVerifier, get_current_owner
 
 
 def _token_and_jwks(subject: str = "owner-subject") -> tuple[str, dict[str, Any]]:
@@ -109,12 +110,7 @@ def test_wrong_issuer_is_rejected() -> None:
     )
     verifier = SupabaseJWTVerifier(_settings(), client=client)
 
-    try:
-        with pytest.raises(HTTPException) as error:
-            asyncio.run(verifier.verify(token))
-        assert error.value.status_code == 401
-    finally:
-        asyncio.run(client.aclose())
+    asyncio.run(_assert_invalid_and_close(verifier, token))
 
 
 def test_non_owner_subject_is_distinct_from_token_validation() -> None:
@@ -127,3 +123,23 @@ def test_non_owner_subject_is_distinct_from_token_validation() -> None:
     subject = asyncio.run(_verify_and_close(verifier, token))
 
     assert subject != _settings().owner_subject
+
+
+def test_owner_dependency_denies_a_valid_non_owner_subject() -> None:
+    class FakeVerifier:
+        async def verify(self, _: str) -> str:
+            return "different-subject"
+
+    app = FastAPI()
+    app.state.jwt_verifier = FakeVerifier()
+    app.state.settings = _settings()
+
+    @app.get("/private")
+    async def private_route(owner: str = Depends(get_current_owner)) -> dict[str, str]:
+        return {"owner": owner}
+
+    with TestClient(app) as client:
+        response = client.get("/private", headers={"Authorization": "Bearer opaque-token"})
+
+    assert response.status_code == 403
+    assert response.json()["detail"] == "Forbidden."
