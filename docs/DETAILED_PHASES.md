@@ -624,7 +624,7 @@ A phase may be marked complete only when:
 
 ## 5. Current next action
 
-Continue **Phase 4 — Implementation architecture design** by reviewing the draft contracts listed above, resolving cross-document inconsistencies and open decisions, and obtaining owner approval. Phase 5 implementation and external service smoke tests must wait for the approved design baseline; paid resources still require separate explicit approval.
+Continue **Phase 5 — Application foundation** from PR #8. Complete the remaining database/migration, Supabase JWT owner authorization, frontend project-management, integration/security checks, and cost-approved preview work packages in focused PRs. Do not provision external services, enable paid usage, publish a deployment, or merge without the required explicit owner approval.
 
 ## 6. Related source documents
 
