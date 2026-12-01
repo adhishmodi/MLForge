@@ -80,5 +80,11 @@ jobs:
       - name: Upgrade disposable CI database
         run: alembic upgrade head
 
+      - name: Verify model and migration parity
+        run: alembic check
+
+      - name: Verify reversible migration
+        run: alembic downgrade base && alembic upgrade head
+
       - name: Run unit and PostgreSQL integration tests
         run: pytest -q
