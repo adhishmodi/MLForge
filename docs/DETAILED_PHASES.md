@@ -2,7 +2,7 @@
 
 **Document type:** Execution roadmap  
 **Status:** Planning baseline; future-phase choices remain subject to verification and owner approval  
-**Current milestone:** Phase 3 complete; Phase 4 architecture design in progress  
+**Current milestone:** Phase 3 complete; Phase 4 design baseline finalized, pending owner confirmation  
 **Project constraints:** Cloud-only development and execution; Fashion-MNIST; CPU-capable baseline; optional GPU only; no manual Google Drive dataset upload; ₹500/month maximum paid-spend target; GitHub is the source of truth; no unapproved merges, public releases, or paid-resource provisioning.
 
 This document expands the checklist in [TASKS.md](TASKS.md) into actionable work packages, deliverables, dependencies, and acceptance gates. It does not silently approve a technology vendor, incur spending, or authorize deployment. Existing requirements and architecture documents remain authoritative where they are more specific.
@@ -28,7 +28,7 @@ This document expands the checklist in [TASKS.md](TASKS.md) into actionable work
 | 1 | Documentation and specification | Complete | Reviewed product and engineering baseline |
 | 2 | Dataset verification | Complete | Fashion-MNIST source and cloud validation evidence |
 | 3 | Cloud and AI ecosystem | Complete — owner-approved zero-cost-first decisions and operating model documented | Approved, costed cloud/provider choices |
-| 4 | Implementation architecture | In progress — draft contracts on review branch | Owner-approved build-ready technical contracts and designs |
+| 4 | Implementation architecture | Design finalized on review branch; owner confirmation pending | Owner-approved build-ready technical contracts and designs |
 | 5 | Application foundation | Not started | Working cloud-hosted application skeleton |
 | 6 | Agent orchestration | Not started | Safe, observable, approval-aware agent workflows |
 | 7 | Fashion-MNIST ML pipeline | Not started | Reproducible CPU baseline and compact CNN |
@@ -183,38 +183,42 @@ Depends on Phase 1 architecture and Phase 2 data verification. Main risks are ch
 
 ## Phase 4 — Implementation architecture design
 
-**State:** In progress. Initial draft deliverables are committed on branch `docs/phase-4-implementation-architecture`; they are not yet owner-approved or merged.
+**State:** Design work and cross-document consistency review finalized on branch `docs/phase-4-finalize-contracts`; owner confirmation is the remaining exit gate.
 
 ### Objective
 Turn the Phase 1 logical architecture and Phase 3 approved topology into build-ready module boundaries, schemas, interfaces, state transitions, and persistence contracts without prematurely implementing application behavior.
 
-### Draft deliverables created
-- [Implementation design](IMPLEMENTATION_DESIGN.md): repository layout, dependency direction, process boundaries, environment separation, transaction, failure, and security rules.
-- [API contracts](API_CONTRACTS.md): resource endpoints, request/response examples, pagination, error envelope, idempotency, and event shape.
-- [Relational schema and ERD](PHASE_4_DATABASE_SCHEMA.md): PostgreSQL entities, relationships, constraints, indexes, and Alembic migration policy.
-- [Worker contracts](WORKER_CONTRACTS.md): immutable run specification, dispatch/status/result/failure, cancellation, checkpoint, and artifact manifest.
-- [Agent/tool contracts](AGENT_TOOL_CONTRACTS.md): typed task/result envelopes, initial roles, allowlist, permission evaluation, provider adapter seam, and approval lifecycle.
-- [P0 traceability matrix](PHASE_4_TRACEABILITY.md): SRS requirement → component/contract → planned verification.
+### Final deliverables
+- [Implementation design](IMPLEMENTATION_DESIGN.md): modular monolith, `src/mlforge` package, `apps/web`, dependency direction, runtime topology, failure and security rules.
+- [API contracts](API_CONTRACTS.md): endpoint inventory, Supabase Auth owner scope, payloads, canonical enums, manual worker handoff, errors, pagination, idempotency.
+- [Relational schema](PHASE_4_DATABASE_SCHEMA.md): PostgreSQL entities, ownership/FK constraints, indexes, status checks, migration and retention policy.
+- [Worker contracts](WORKER_CONTRACTS.md): experiment/run identity, attempt lifecycle, immutable spec, manual Colab handoff, scoped credential, results, failure, cancellation, artifacts.
+- [Agent/tool contracts](AGENT_TOOL_CONTRACTS.md): typed envelopes, roles, tool allowlist, permission evaluation, approvals, disabled provider boundary.
+- [P0 traceability](PHASE_4_TRACEABILITY.md): SRS requirement → component/contract/data → planned verification.
+- [Final decisions](PHASE_4_FINAL_DECISIONS.md): selected design choices and Phase 5 gate.
 
-### Remaining work packages
-1. Cross-check endpoint names, resource identifiers, status enums, and foreign-key relationships across all contract documents.
-2. Resolve open choices: repository packaging, manual worker dispatch boundary, project archival/deletion semantics, retention defaults, and authentication strategy before Phase 5.
-3. Update ADRs only after owner approval; preserve provider-neutral and zero-cost-first constraints.
-4. Add valid/invalid payload examples and ensure each P0 requirement has a testable acceptance condition.
-5. Review security, privacy, budget, ephemeral worker recovery, and artifact access boundaries.
-6. Obtain owner review of the complete design baseline.
+### Resolved choices
+- One backend Python package at `src/mlforge`; frontend in `apps/web`; Pydantic is canonical and OpenAPI generated.
+- Supabase Auth JWT validation plus configured single-owner subject allowlist; no open registration or app-managed passwords.
+- Manual owner-triggered Colab worker run package; one-attempt 15-minute credential; no durable queue/scheduler.
+- Project archive/restore; no physical deletion in first release.
+- Metadata/events retained while owner account exists; unpinned artifacts 90 days; pinned artifacts until owner unpins/deletes; redacted operational logs 30 days. Cleanup remains disabled until Phase 8 implementation/tests.
+- Canonical IDs and workflow/step/experiment/attempt/approval status enums aligned across API, DB, worker, and traceability docs.
 
-### Acceptance criteria
-- Every P0 requirement maps to components, API/data/worker contracts, and tests.
-- Contracts are internally consistent and contain valid/invalid examples.
-- No agent has unrestricted shell/network/filesystem access or can self-approve.
-- Worker interruption, retries, idempotency, and artifact persistence have defined behavior.
-- The official test set is protected from training/model selection by the run contract.
-- API and database contracts agree on identifiers, statuses, timestamps, and ownership.
-- Owner approves the design baseline before broad application implementation.
+### Cross-document review
+API `dataset_slug` resolves to database UUID/revision server-side. `experiments.id` is `experiment_id` and worker `run_id`; each retry creates a new `attempt_id`. Status enums and ownership rules match between API and database constraints. Worker credentials are restricted to one attempt. Agent tools cannot dispatch without server policy/approval. The official test split is locked from training/validation/model selection.
 
-### Dependencies and risks
-Requires Phase 3 provider and hosting decisions. Keep vendor-specific adapters replaceable. Phase 4 is documentation/design only; external service provisioning and integration smoke tests remain Phase 5 work.
+### Acceptance criteria status
+- [x] P0 requirements mapped to components/contracts/planned tests.
+- [x] API/database/worker identifiers and status enums aligned.
+- [x] Valid/invalid payload and security acceptance cases documented.
+- [x] Worker interruption, retries, idempotency, and artifact persistence behavior defined.
+- [x] Agent least-privilege and no-self-approval boundaries defined.
+- [x] Budget, cloud-only, CPU-first, dataset, and provider-disabled constraints preserved.
+- [ ] Owner confirms the final decisions and approves the design baseline.
+
+### Scope and evidence limits
+Phase 4 is documentation/design only. No application tests, database migrations, cloud smoke tests, resource provisioning, secrets, paid services, or deployments were run/created. Phase 5 and later must implement the contracts and produce executable evidence.
 
 ## Phase 5 — Application foundation
 
