@@ -79,3 +79,38 @@ This file records accepted and proposed project decisions. A decision marked **P
 - **Decision:** ₹500/month is a hard paid-spend ceiling; ₹0 is the planned operating cost. Paid overages, GPU compute, and service upgrades are disabled unless separately approved. Colab workers must be restartable and external state/artifacts must be recoverable.
 - **Reason:** Preserve affordability and reproducibility under ephemeral cloud runtimes.
 - **Consequences:** Use bounded retries, deterministic seeds/configuration, artifact checksums/manifests, database exports, and a no-cost fallback matrix. See [Phase 3 decision record](PHASE_3_ECOSYSTEM_RESEARCH.md).
+
+## ADR-012 — Single backend package and generated contracts
+
+- **Status:** Proposed for Phase 4 owner confirmation
+- **Decision:** Use one backend package rooted at `src/mlforge`, keep the frontend in `apps/web`, and treat Pydantic boundary/domain models as canonical with generated OpenAPI/JSON Schema.
+- **Reason:** Avoid duplicated schemas and reduce packaging complexity.
+- **Consequences:** No separate `packages/python` source copy; contract fixtures must validate generated OpenAPI.
+
+## ADR-013 — Supabase Auth and single-owner authorization
+
+- **Status:** Proposed for Phase 4 owner confirmation
+- **Decision:** Validate Supabase Auth JWTs (JWKS, issuer, audience, expiry, subject) and authorize only the configured `MLFORGE_OWNER_SUBJECT` for the initial single-owner release.
+- **Reason:** Align identity with the Phase 3 Supabase direction without storing passwords or enabling public registration.
+- **Consequences:** Recheck current provider behavior/quotas before Phase 5 provisioning; never expose service-role credentials to the browser.
+
+## ADR-014 — Manual Colab worker handoff
+
+- **Status:** Proposed for Phase 4 owner confirmation
+- **Decision:** Use owner-triggered run-package creation and a 15-minute, single-attempt worker credential; the owner launches the pinned CPU-first worker in Colab. No durable queue or scheduler in the first vertical slice.
+- **Reason:** Colab Free is ephemeral and cannot be treated as an always-on service.
+- **Consequences:** Worker interruption is recorded; retry creates a new attempt. Credentials are hashed at rest and scoped to one attempt.
+
+## ADR-015 — Project archive and retention defaults
+
+- **Status:** Proposed for Phase 4 owner confirmation
+- **Decision:** Archive/restore projects; keep metadata and audit events while the owner account exists; retain unpinned artifacts for 90 days, owner-pinned artifacts until explicitly unpinned/deleted, and redacted operational logs for 30 days. No automatic cleanup until Phase 8 tests exist.
+- **Reason:** Preserve provenance while bounding object storage and log retention.
+- **Consequences:** Physical account/project deletion is deferred; retention cleanup must preserve artifacts referenced by pinned reproducibility reports.
+
+## ADR-016 — Canonical run identity and status enums
+
+- **Status:** Proposed for Phase 4 owner confirmation
+- **Decision:** `experiments.id` is both `experiment_id` and worker `run_id`; each retry creates a new `attempt_id`. Canonical workflow/step/experiment/attempt/approval enums are defined in `API_CONTRACTS.md` and mirrored by DB constraints.
+- **Reason:** Remove identifier and lifecycle ambiguity across API, database, and worker contracts.
+- **Consequences:** Phase 5 schema and contract tests must enforce the exact enums and identity mapping.
