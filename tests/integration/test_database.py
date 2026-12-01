@@ -17,15 +17,15 @@ def test_migrated_schema_contains_all_phase_four_tables() -> None:
     engine = create_async_engine(database_url)
 
     async def inspect_schema() -> set[str]:
-        async with engine.connect() as connection:
-            return await connection.run_sync(
-                lambda sync_connection: set(inspect(sync_connection).get_table_names())
-            )
+        try:
+            async with engine.connect() as connection:
+                return await connection.run_sync(
+                    lambda sync_connection: set(inspect(sync_connection).get_table_names())
+                )
+        finally:
+            await engine.dispose()
 
-    try:
-        names = asyncio.run(inspect_schema())
-    finally:
-        asyncio.run(engine.dispose())
+    names = asyncio.run(inspect_schema())
 
     expected = {
         "users", "projects", "datasets", "dataset_revisions", "workflows",
@@ -42,17 +42,17 @@ def test_project_owner_foreign_key_is_enforced() -> None:
     engine = create_async_engine(database_url)
 
     async def invalid_insert() -> None:
-        async with engine.begin() as connection:
-            await connection.execute(
-                text(
-                    "INSERT INTO projects (id, owner_id, name) "
-                    "VALUES (:project_id, :owner_id, 'orphan')"
-                ),
-                {"project_id": uuid4(), "owner_id": uuid4()},
-            )
+        try:
+            async with engine.begin() as connection:
+                await connection.execute(
+                    text(
+                        "INSERT INTO projects (id, owner_id, name) "
+                        "VALUES (:project_id, :owner_id, 'orphan')"
+                    ),
+                    {"project_id": uuid4(), "owner_id": uuid4()},
+                )
+        finally:
+            await engine.dispose()
 
-    try:
-        with pytest.raises(IntegrityError):
-            asyncio.run(invalid_insert())
-    finally:
-        asyncio.run(engine.dispose())
+    with pytest.raises(IntegrityError):
+        asyncio.run(invalid_insert())
