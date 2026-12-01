@@ -13,6 +13,8 @@ from starlette.responses import Response
 from mlforge import __version__
 from mlforge.api.routes.health import router as health_router
 from mlforge.config import get_settings
+from mlforge.infrastructure.auth.jwt import SupabaseJWTVerifier
+from mlforge.infrastructure.database.session import create_session_factory, dispose_engine
 from mlforge.observability import (
     REQUEST_ID_HEADER,
     configure_logging,
@@ -24,13 +26,26 @@ logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
-async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Initialize process-level services; external connections are added later."""
     settings = get_settings()
+    app.state.settings = settings
     configure_logging(settings.log_level)
+    app.state.session_factory = create_session_factory()
+    app.state.jwt_verifier = (
+        SupabaseJWTVerifier(settings)
+        if settings.supabase_jwks_url and settings.supabase_issuer
+        else None
+    )
     logger.info("MLForge API starting", extra={"app_env": settings.app_env})
-    yield
-    logger.info("MLForge API stopping")
+    try:
+        yield
+    finally:
+        verifier = app.state.jwt_verifier
+        if verifier is not None:
+            await verifier.close()
+        await dispose_engine(app.state.session_factory)
+        logger.info("MLForge API stopping")
 
 
 def create_app() -> FastAPI:
