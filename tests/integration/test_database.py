@@ -28,9 +28,19 @@ def test_migrated_schema_contains_all_phase_four_tables() -> None:
     names = asyncio.run(inspect_schema())
 
     expected = {
-        "users", "projects", "datasets", "dataset_revisions", "workflows",
-        "workflow_steps", "workflow_events", "approvals", "experiments",
-        "experiment_attempts", "metrics", "artifacts", "agent_invocations",
+        "users",
+        "projects",
+        "datasets",
+        "dataset_revisions",
+        "workflows",
+        "workflow_steps",
+        "workflow_events",
+        "approvals",
+        "experiments",
+        "experiment_attempts",
+        "metrics",
+        "artifacts",
+        "agent_invocations",
         "usage_records",
     }
     assert expected.issubset(names)
