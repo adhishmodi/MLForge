@@ -19,7 +19,9 @@ def create_session_factory() -> async_sessionmaker[AsyncSession] | None:
 async def dispose_engine(factory: async_sessionmaker[AsyncSession] | None) -> None:
     """Dispose the engine associated with a session factory."""
     if factory is not None:
-        await factory.kw["bind"].dispose()
+        engine = factory.kw.get("bind")
+        if engine is not None:
+            await engine.dispose()
 
 
 async def get_session(factory: async_sessionmaker[AsyncSession]) -> AsyncIterator[AsyncSession]:
