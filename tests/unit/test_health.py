@@ -28,5 +28,5 @@ def test_unsafe_request_id_is_replaced(client: TestClient) -> None:
     response = client.get("/healthz", headers={"X-Request-ID": "bad value"})
 
     assert response.status_code == 200
-    assert response.headers["X-Request-ID"] != "bad\r\nvalue"
+    assert response.headers["X-Request-ID"] != "bad value"
     assert len(response.headers["X-Request-ID"]) == 36
