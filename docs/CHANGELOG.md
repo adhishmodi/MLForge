@@ -4,9 +4,13 @@ All notable project changes are recorded here.
 
 ## [Unreleased]
 
+### Changed
+- Marked Phase 4 complete after owner approval and merge of PR #6 (2026-12-01); Phase 5 Application Foundation is now the next milestone.
+- Updated the roadmap, task checklist, documentation index, and root README to reflect the merged Phase 4 baseline.
+- Corrected the Phase 4 final-decision status from proposed to owner-approved.
+
 ### Added
-- Phase 4 draft implementation design, API contracts, relational schema/ERD, worker/run contracts, agent/tool contracts, and P0 requirement traceability matrix.
-- Phase 4 execution checklist and roadmap status updated to reflect in-progress design work; no implementation or cloud provisioning performed.
+- Phase 4 implementation design, API contracts, relational schema/ERD, worker/run contracts, agent/tool contracts, P0 requirement traceability matrix, and final architecture decisions.
 
 ### Added
 - Phase 3 CI/CD collaboration specification, pull-request template, and structured bug/feature issue forms.
