@@ -222,7 +222,7 @@ Phase 4 was documentation/design only. No application tests, database migrations
 
 ## Phase 5 — Application foundation
 
-**State:** In progress — PR #8 establishes the cloud development environment and initial FastAPI backend scaffold. Remaining Phase 5 work packages are not complete.
+**State:** In progress — PR #8 established the cloud development environment and FastAPI scaffold; PR #9 implements the Phase 4 PostgreSQL schema/migrations and Supabase JWT owner-auth foundation. Frontend, project CRUD, browser session handling, and deployment remain.
 
 ### Objective
 Build the smallest secure, deployable application foundation that supports project creation, authentication, workflow visibility, persistence, and CI, without yet claiming the complete agentic ML workflow.
@@ -234,7 +234,9 @@ Build the smallest secure, deployable application foundation that supports proje
 - [PR #8] Document Codespaces setup and backend run/check commands in [PHASE_5_SETUP.md](PHASE_5_SETUP.md).
 - [PR #8] Add typed application settings, FastAPI app factory, process liveness/readiness endpoints, request ID middleware, structured JSON logging, and sanitized error responses.
 - [PR #8] Add backend unit tests and GitHub Actions formatting, lint, type-check, and test workflow.
-- Remaining: add DB connectivity/migrations, Supabase JWT auth and owner authorization, frontend, project CRUD, security/dependency checks, integration tests, and approved preview deployment.
+- [PR #9] Add SQLAlchemy 2 async persistence, PostgreSQL models for all 14 Phase 4 tables, reversible Alembic initial migration, request-scoped sessions, and PostgreSQL-backed readiness.
+- [PR #9] Add fail-closed Supabase JWKS JWT validation (signature, issuer, audience, expiry, subject) and configured single-owner allowlist; tests use ephemeral keys and mocked JWKS.
+- Remaining: browser sign-in/session/refresh integration, frontend, project CRUD, broader security/dependency checks, full integration tests, and separately approved preview deployment.
 
 #### 5.2 Backend foundation
 - Create application entry point, configuration loading, dependency wiring, and modular routing.
@@ -244,10 +246,10 @@ Build the smallest secure, deployable application foundation that supports proje
 - Add database connectivity and migration execution.
 
 #### 5.3 Persistence and authentication
-- Implement the initial database schema and migrations.
-- Implement owner authentication using the Phase 4 approved strategy.
-- Enforce ownership and authorization on the server, not only in the UI.
-- Add safe session/token handling, expiration, and secret management.
+- [PR #9] Implement the Phase 4 database schema and Alembic migrations.
+- [PR #9] Implement server-side Supabase JWT verification and the configured owner-subject allowlist.
+- [PR #9] Add database readiness, request-scoped async sessions, and schema/foreign-key/auth tests.
+- Remaining: frontend login/session transport, refresh behavior, and project-level ownership routes.
 - Keep multi-user enterprise features out of the first release unless requirements change.
 
 #### 5.4 Frontend foundation
@@ -624,7 +626,7 @@ A phase may be marked complete only when:
 
 ## 5. Current next action
 
-Continue **Phase 5 — Application foundation** from PR #8. Complete the remaining database/migration, Supabase JWT owner authorization, frontend project-management, integration/security checks, and cost-approved preview work packages in focused PRs. Do not provision external services, enable paid usage, publish a deployment, or merge without the required explicit owner approval.
+Continue **Phase 5 — Application foundation** from PR #9 after review/merge. Complete the remaining database/migration, Supabase JWT owner authorization, frontend project-management, integration/security checks, and cost-approved preview work packages in focused PRs. Do not provision external services, enable paid usage, publish a deployment, or merge without the required explicit owner approval.
 
 ## 6. Related source documents
 
