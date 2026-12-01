@@ -15,7 +15,7 @@ No local IDE, local database, manual dataset upload, or cloud resource provision
 ## Start a Codespace
 
 1. Open the MLForge repository on GitHub.
-2. Select **Code → Codespaces → Create codespace on** the `feat/phase-5-app-foundation` branch (or the current approved feature branch).
+2. Select **Code → Codespaces → Create codespace on** the `main` branch (or the current approved feature branch).
 3. Wait for the Dev Container to finish its post-create command.
 4. Copy `.env.example` to `.env` only if local development settings need to be overridden. Keep real credentials out of the repository and Codespaces logs.
 5. Run the checks below from the Codespaces terminal.
@@ -37,8 +37,8 @@ When an approved non-production PostgreSQL URL is configured, apply the schema w
 ## Quality checks
 
 ```bash
-ruff format --check .
-ruff check .
+ruff format --check src tests migrations
+ruff check src tests migrations
 mypy src
 pytest -q
 ```
