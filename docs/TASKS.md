@@ -1,6 +1,6 @@
 # Project Roadmap and Tasks
 
-**Status:** Phases 1–4 complete; Phase 4 final design baseline merged through [PR #6](https://github.com/adhishmodi/MLForge/pull/6). Phase 5 is next. See [Phase 4 final decisions](PHASE_4_FINAL_DECISIONS.md).
+**Status:** Phases 1–4 complete; Phase 5 Application Foundation is in progress on PR #8. See [Phase 4 final decisions](PHASE_4_FINAL_DECISIONS.md) and [Phase 5 setup](PHASE_5_SETUP.md).
 
 The detailed scope, deliverables, dependencies, and acceptance gates for every phase are maintained in [DETAILED_PHASES.md](DETAILED_PHASES.md). This file is the concise execution checklist; do not treat a checkbox as complete without evidence.
 
@@ -70,7 +70,14 @@ The detailed scope, deliverables, dependencies, and acceptance gates for every p
 No application code, migrations, secrets, paid resources, external accounts, or deployments were created in Phase 4. Implementation tests are deferred to later phases; none are claimed as passed.
 
 ## Phase 5 — Application foundation
-- [ ] Establish cloud-friendly project structure, dependency management, and environment templates.
+- [x] Establish the initial cloud-friendly Python backend structure, pinned direct dependencies, Codespaces Dev Container, and placeholder-only environment template (PR #8; transitive lockfile strategy explicitly deferred).
+- [x] Add FastAPI application factory, typed settings, process health/readiness endpoints, request correlation, structured logging, and safe error responses.
+- [x] Add backend unit tests and GitHub Actions lint/type/test checks.
+- [ ] Implement database connectivity and initial migrations.
+- [ ] Implement owner authentication, sessions, and server-side authorization.
+- [ ] Implement responsive frontend shell and project CRUD.
+- [ ] Add frontend checks, dependency/security checks, and integration tests.
+- [ ] Deploy a cost-approved preview and run smoke tests.
 - [ ] Implement backend configuration, health/readiness, structured logs, and error handling.
 - [ ] Implement database connectivity and initial migrations.
 - [ ] Implement owner authentication, sessions, and server-side authorization.
